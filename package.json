@@ -1,0 +1,19 @@
+{
+  "name": "euskaltek",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@lucide/astro": "^1.96.0",
+    "astro": "^7.5.3"
+  },
+  "private": true,
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
