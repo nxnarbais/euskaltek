@@ -2,7 +2,7 @@
 import "@fontsource-variable/manrope";
 import "../style.css";
 import "../site.css";
-import { Phone, Menu, X, ArrowUp, ChevronDown } from "@lucide/astro";
+import { Phone, Menu, X, ArrowUp, Check, ChevronDown } from "@lucide/astro";
 import {
   root,
   localize,
@@ -136,17 +136,16 @@ const store = {
               <a
                 lang={l}
                 hreflang={l}
+                aria-current={lang === l ? "page" : undefined}
                 href={root(l) + (lang === l ? path : alt)}
               >
                 {names[i]}
+                {lang === l && <Check size={17} aria-hidden="true" />}
               </a>
             ))}
           </div>
         </details>
-        <a
-          class="btn phone"
-          href="tel:+33559376719"
-        >
+        <a class="btn phone" href="tel:+33559376719">
           <Phone size={18} />
           {lang === "fr" ? "05 59 37 67 19" : "+33 5 59 37 67 19"}
         </a>
@@ -193,6 +192,12 @@ const store = {
         const target = e.target as Element;
         if (!picker.contains(target)) picker.open = false;
         if (!menu.contains(target)) toggle(false);
+      });
+      document.addEventListener("focusin", (e) => {
+        if (!picker.contains(e.target as Node)) picker.open = false;
+      });
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) picker.open = false;
       });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {

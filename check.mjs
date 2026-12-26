@@ -53,6 +53,26 @@ try {
     await page.click(".faq summary >> nth=0");
     assert.equal(await page.locator(".faq details[open]").count(), 1);
     await page.click(".language summary");
+    const options = page.locator(".language a");
+    assert.equal(await options.count(), 4);
+    assert(
+      await options.evaluateAll((links) =>
+        links.every((link) => {
+          const { left, right, height } = link.getBoundingClientRect();
+          return (
+            left >= 0 &&
+            right <= innerWidth &&
+            height >= 44 &&
+            height < 55 &&
+            link.scrollWidth <= link.clientWidth
+          );
+        }),
+      ),
+      "Language options must fit on one line and stay on screen",
+    );
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator(".language").getAttribute("open"), null);
+    await page.keyboard.press("Enter");
     await page.click('.language a[lang="en"]');
     await page.waitForSelector("html[lang=en]");
     assert(page.url().endsWith("/en/services/reparation-ordinateur/"));
