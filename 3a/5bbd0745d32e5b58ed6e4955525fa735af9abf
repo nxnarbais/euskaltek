@@ -1,0 +1,99 @@
+README.md
+  s_91800a3d242691::t_c813f3e3089ff5 8-12,22
+check-pages.mjs
+  s_91800a3d242691::t_2da0b37f2240d3 1-65
+check.mjs
+  s_91800a3d242691::t_f0b8aec5a540cf 15-25,30-32,35-40
+src/archive.ts
+  s_91800a3d242691::t_5e70b76e5e37f9 1-23
+src/components/Intro.astro
+  s_91800a3d242691::t_6672f37d3b687e 1-16
+src/components/Products.astro
+  s_91800a3d242691::t_19cf8748d0e8db 1-17
+src/components/Topics.astro
+  s_91800a3d242691::t_36e1ad0971375c 1-6
+src/components/Visit.astro
+  s_91800a3d242691::t_0d65cb9a6be6e7 1-21
+src/layouts/Layout.astro
+  s_91800a3d242691::t_b590365a306cdb 1-56
+src/pages/a-propos.astro
+  s_91800a3d242691::t_17a809861f703d 1-34
+src/pages/blog/[slug].astro
+  s_91800a3d242691::t_996dea896b9959 1-25
+src/pages/blog/index.astro
+  s_91800a3d242691::t_bed619e79fc74c 1-26
+src/pages/contact.astro
+  s_91800a3d242691::t_79fdea320c4506 1-32
+src/pages/index.astro
+  s_91800a3d242691::t_fe37b85c362327 2-5,7,16,43,48,54,57-69,71-79,81,83,85,94
+src/pages/particulier.astro
+  s_91800a3d242691::t_1ee4dad529171b 1-32
+src/pages/privacy.astro
+  s_91800a3d242691::t_248167749f3730 1-17
+src/pages/pro/index.astro
+  s_91800a3d242691::t_5f9137216ad189 1-32
+src/pages/pro/website.astro
+  s_91800a3d242691::t_83d2d3887e8c54 1-26
+src/pages/sitemap.xml.ts
+  s_91800a3d242691::t_4ce84dae9faf24 1-26
+src/pages/thankyou.astro
+  s_91800a3d242691::t_05b206f39e3488 1-9
+src/posts/1802-reprise-euskaltek.md
+  s_91800a3d242691::t_bceb2ad52b43fd 1-21
+src/posts/1803-internet-telephonie-orange-sfr-bouygues.md
+  s_91800a3d242691::t_4c72b0286755c4 1-22
+src/posts/1804-el-camino-simcard-data-phone.md
+  s_91800a3d242691::t_f4692518b25522 1-43
+src/posts/1804-projets-avril-2018.md
+  s_91800a3d242691::t_6f23d3b4994aec 1-57
+src/posts/1805-ecouteur-et-son.md
+  s_91800a3d242691::t_44050a66ba79c6 1-23
+src/posts/1805-vivatech-2018.md
+  s_91800a3d242691::t_15fc9fcc68102e 1-35
+src/posts/1806-camino-de-compostela.md
+  s_91800a3d242691::t_7832d8ff0742ca 1-15
+src/posts/1808-nouveaux-produits-iphone-se.md
+  s_91800a3d242691::t_bd30a61205e004 1-15
+src/posts/1810-nos-solutions-internet.md
+  s_91800a3d242691::t_4f421d8ff6fe14 1-21
+src/posts/1811-nos-conseils-noel.md
+  s_91800a3d242691::t_cb812082c24923 1-42
+src/posts/1812-chromecast-7-cas-utilisation.md
+  s_91800a3d242691::t_c48c6e331cdc6c 1-61
+src/posts/1902-evenement-microsoft.md
+  s_91800a3d242691::t_a8cf1e55e29d73 1-17
+src/posts/1903-nouveaux-stickers.md
+  s_91800a3d242691::t_f20a89889942ae 1-19
+src/posts/1904-4g-arrive.md
+  s_91800a3d242691::t_04b66fc5b2a3e2 1-19
+src/posts/1905-des-stickers-encore.md
+  s_91800a3d242691::t_a908fd4296c101 1-21
+src/posts/1906-nouvel-agencement-pour-2019.md
+  s_91800a3d242691::t_cf9e708d918b69 1-23
+src/posts/1912-noel-revient.md
+  s_91800a3d242691::t_4db1d5133c72fe 1-11
+src/posts/2001-equipe-grandit.md
+  s_91800a3d242691::t_74dc9195e42324 1-15
+src/posts/2003-compteur-pelote.md
+  s_91800a3d242691::t_f3ee67904ab566 1-19
+src/posts/2107-ete-2021.md
+  s_91800a3d242691::t_bc063dbd80795c 1-17
+src/style.css
+  s_91800a3d242691::t_8529d341c0b778 74,82,349,370,483-802
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3a5bbd0745d32e5b58ed6e4955525fa735af9abf",
+  "prompts": {},
+  "sessions": {
+    "s_91800a3d242691": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2acf3-2499-7040-9679-6923cc2ec563",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Narbais <18212090+nxnarbais@users.noreply.github.com>"
+    }
+  }
+}
