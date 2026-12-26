@@ -1,0 +1,77 @@
+---
+const { index } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  class="art"
+  viewBox="0 0 220 140"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="3"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+>
+  <g stroke="#82aa97" stroke-width="1.5">
+    <path d="M5 87h30l24-24h25M8 99h37l19-19h24M215 44h-31l-24 24h-15m66-36h-31l-15 15" />
+    <circle cx="7" cy="87" r="3" />
+    <circle cx="212" cy="32" r="3" />
+  </g>
+  {index === 0 && (
+    <g>
+      <rect x="45" y="24" width="130" height="86" rx="8" fill="#fffdf7" />
+      <path d="M32 108h156l-9 10H41Z" fill="#dbece1" />
+      <path d="M58 90l30-31 16 16 20-21 38 36H58" fill="#b9daca" />
+      <circle cx="139" cy="46" r="9" stroke="none" fill="#d43727" />
+    </g>
+  )}
+  {index === 1 && (
+    <g>
+      <rect x="72" y="9" width="76" height="122" rx="12" fill="#fffdf7" />
+      <path d="M99 19h22M102 121h16" />
+      <path d="m148 36-36 32 9 10-25 23m16-33-14-2-9-13" stroke="#d43727" />
+    </g>
+  )}
+  {index === 2 && (
+    <g>
+      <rect x="46" y="89" width="128" height="28" rx="9" fill="#dbece1" />
+      <path d="M57 89V45m106 44V45M69 103h2m9 0h2m10 0h2" />
+      <path
+        stroke="#d43727"
+        d="M71 38q39-34 78 0M82 50q28-24 56 0M95 62q15-13 30 0"
+      />
+      <circle fill="#d43727" stroke="none" cx="110" cy="73" r="4" />
+    </g>
+  )}
+  {index === 3 && (
+    <g>
+      <path fill="#fffdf7" d="M70 18h58l24 24v80H70Z" />
+      <rect x="88" y="53" width="46" height="49" rx="9" fill="#dbece1" />
+      <path
+        d="M104 54v48m14-48v48M88 69h16m14 16h16M82 33h16"
+        stroke="#d43727"
+      />
+    </g>
+  )}
+  {index === 4 && (
+    <g>
+      {[20, 57, 94].map((y) => (
+        <g transform={"translate(48 " + y + ")"}>
+          <rect width="124" height="28" rx="6" fill="#fffdf7" />
+          <path d="M12 14h37" />
+          <path d="M94 14h2m10 0h2" stroke="#d43727" stroke-width="5" />
+        </g>
+      ))}
+    </g>
+  )}
+  {index === 5 && (
+    <g>
+      <path
+        d="M38 26q40-13 72 6 32-19 72-6v85q-40-13-72 6-32-19-72-6Z"
+        fill="#fffdf7"
+      />
+      <path d="M110 32v85M53 46h37M53 60h37M53 74h24" />
+      <path d="m130 46 32 23-15 3-3 15Z" fill="#d43727" stroke="#d43727" />
+    </g>
+  )}
+</svg>

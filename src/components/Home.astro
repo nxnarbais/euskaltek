@@ -1,0 +1,145 @@
+---
+import { root, localize } from "../catalog";
+import { news } from "../data/shop.json";
+import Devices from "./Devices.astro";
+import Directory from "./Directory.astro";
+import Reviews from "./Reviews.astro";
+import Visit from "./Visit.astro";
+import Status from "./Status.astro";
+import { MapPin, ArrowDown, Store, ArrowUpRight } from "@lucide/astro";
+const { lang } = Astro.props;
+const t = localize(lang),
+  home = root(lang);
+const jobs = [
+  [
+    "#repairs",
+    "Faire réparer un appareil|Repair a device|Reparar un equipo|Gailua konpondu",
+  ],
+  [
+    home + "particulier/#produits",
+    "Acheter du matériel|Buy equipment|Comprar equipos|Gailuak erosi",
+  ],
+  [
+    home + "services/telephonie/",
+    "Changer de forfait|Change my plan|Cambiar de tarifa|Tarifa aldatu",
+  ],
+  [
+    home + "pro/",
+    "Équiper mon entreprise|Equip my business|Equipar mi negocio|Enpresa ekipatu",
+  ],
+];
+---
+
+<section class="hero">
+  <div class="wrap">
+    <div class="label">
+      <MapPin size={18} />
+      Saint-Jean-Pied-de-Port
+    </div>
+    <h1>
+      {t("Informatique|Computers|Informática|Informatika")}
+      <br />
+      {t("& téléphonie|& phones|y telefonía|eta telefonia")}<span>.</span>
+    </h1>
+    <p>
+      {t(
+        "Vente, réparation et conseil pour les particuliers et les professionnels au cœur du Pays basque.|Sales, repairs and advice for people and businesses in the heart of the Basque Country.|Venta, reparación y asesoramiento para particulares y empresas en el País Vasco.|Salmenta, konponketa eta aholkularitza norbanako eta enpresentzat, Euskal Herriaren bihotzean.",
+      )}
+    </p>
+    <div class="actions">
+      <a class="btn red" href="#services">
+        {t("Nos services|Services|Servicios|Zerbitzuak")}
+        <ArrowDown />
+      </a>
+      <a class="btn outline" href="#boutique">
+        <Store />
+        {t("Nous trouver|Find us|Ubicación|Kokapena")}
+      </a>
+    </div>
+    <Status lang={lang} />
+    <Devices />
+  </div>
+</section>
+<section class="wrap block" id="services">
+  <h2>
+    {t(
+      "Que souhaitez-vous faire|How can we help|¿Cómo podemos ayudarle|Zer behar duzu",
+    )}<span>{lang === "fr" ? "\u00a0?" : "?"}</span>
+  </h2>
+  <div class="quick">
+    {jobs.map(([link, label], i) => (
+      <a href={link}>
+        <small>0{i + 1}</small>
+        {t(label)}
+        <ArrowUpRight size={19} />
+      </a>
+    ))}
+  </div>
+  <div id="repairs">
+    <Directory lang={lang} />
+  </div>
+</section>
+{news.length > 0 && (
+  <div class="wrap bulletin">
+    <a lang="fr" href={home + "conseils/"}>
+      <time>{news[0].date}</time>
+      {news[0].title} →
+    </a>
+  </div>
+)}
+<section class="trail">
+  <div class="wrap">
+    <img
+      loading="lazy"
+      src={
+        import.meta.env.BASE_URL +
+        "media/1804-el-camino-simcard-data-phone-camino-santiago-de-compostela.webp"
+      }
+      alt=""
+    />
+    <div>
+      <div class="label">Camino de Santiago</div>
+      <h2>
+        {t(
+          "Avant de passer les Pyrénées|Before you cross the Pyrenees|Antes de cruzar los Pirineos|Pirinioak zeharkatu aurretik",
+        )}<span>.</span>
+      </h2>
+      <a class="btn" href={home + "camino/"}>
+        {t(
+          "Conseils aux pèlerins|Pilgrim guide|Guía del peregrino|Erromesentzako gida",
+        )}{" "}
+        →
+      </a>
+    </div>
+  </div>
+</section>
+<Visit lang={lang} />
+<Reviews lang={lang} />
+<div class="wrap features">
+  {[
+    [
+      "a-propos/",
+      "facade",
+      "La vie de la boutique|Our shop|Nuestra tienda|Gure denda",
+    ],
+    [
+      "conseils/",
+      "produit-5",
+      "Guides et nouveautés|Guides & news|Guías y novedades|Gidak eta berriak",
+    ],
+    [
+      "pro/website/",
+      "site-3",
+      "Nos réalisations|Our projects|Proyectos|Gure proiektuak",
+    ],
+  ].map(([p, img, label]) => (
+    <a href={home + p}>
+      <img
+        loading="lazy"
+        src={import.meta.env.BASE_URL + "media/" + img + ".webp"}
+        alt=""
+      />
+      {t(label)} <ArrowUpRight />
+    </a>
+  ))}
+</div>

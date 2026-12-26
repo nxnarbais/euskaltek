@@ -1,0 +1,148 @@
+---
+import { localize, root, titles } from "../catalog";
+import Visit from "./Visit.astro";
+import Status from "./Status.astro";
+import Reviews from "./Reviews.astro";
+import Directory from "./Directory.astro";
+const { lang, path } = Astro.props;
+const t = localize(lang),
+  home = root(lang),
+  base = import.meta.env.BASE_URL;
+const sections: Record<string, string[]> = {
+  "particulier/": [
+    "1906-nouvel-agencement-pour-2019-magasin2",
+    "|We help you choose, set up and repair your devices. Bring the model number or a photo of the connector and tell us how you use it.|Le ayudamos a elegir, configurar y reparar sus equipos. Traiga el modelo o una foto del conector y cuéntenos cómo lo utiliza.|Gailuak aukeratzen, konfiguratzen eta konpontzen laguntzen dugu. Ekarri modeloa edo konektorearen argazkia eta azaldu nola erabiltzen duzun.",
+    "|We also print and scan documents. Bring your files on a USB drive or email us the format and number of copies.|También imprimimos y digitalizamos documentos. Traiga sus archivos en una memoria USB o indique por correo el formato y las copias.|Dokumentuak inprimatu eta eskaneatzen ditugu. Ekarri fitxategiak USB batean edo bidali formatua eta kopia kopurua posta elektronikoz.",
+  ],
+  "pro/": [
+    "boutique",
+    "|Workstations, networks and on-site support for businesses, associations and local authorities in the Basque Country.|Equipos, redes y asistencia in situ para empresas, asociaciones y administraciones del País Vasco.|Euskal Herriko enpresa, elkarte eta erakundeentzako lanpostuak, sareak eta tokiko laguntza.",
+    "|We help manage shared files, backups, membership lists and business software. Ask about training in email, Office, social media and local advertising.|Gestionamos archivos compartidos, copias, socios y programas profesionales. Consulte la formación en correo, ofimática, redes sociales y publicidad local.|Partekatutako fitxategiak, kopiak, bazkideak eta lan programak kudeatzen laguntzen dugu. Galdetu posta, ofimatika, sare sozial eta tokiko publizitateko ikastaroez.",
+  ],
+  "pro/website/": [
+    "site-3",
+    "|From the first design to maintenance, we help build business websites, online stores and private team spaces.|Desde el diseño hasta el mantenimiento, creamos páginas corporativas, tiendas y espacios privados de trabajo.|Diseinutik mantentzera, enpresen webguneak, dendak eta taldeentzako eremu pribatuak sortzen ditugu.",
+    "|Past work includes Pilotabai, a Basque pelota results website. Explore the original portfolio below.|Entre los proyectos figura Pilotabai, una web de resultados de pelota vasca. Explore el archivo de proyectos.|Pilotabai, euskal pilotako emaitzen webgunea, gure proiektuetako bat da. Ikusi beheko adibideak.",
+  ],
+  "a-propos/": [
+    "facade",
+    "|Michel Narbais took over Euskaltek in 2018. Our shop serves residents, businesses and walkers setting off from Saint-Jean-Pied-de-Port.|Michel Narbais se hizo cargo de Euskaltek en 2018. Atendemos a vecinos, empresas y peregrinos que parten de Saint-Jean-Pied-de-Port.|Michel Narbaisek 2018an hartu zuen Euskalteken ardura. Herritarrei, enpresei eta Donibane Garazitik abiatzen diren erromesei laguntzen diegu.",
+    "|Our shop history includes local projects supporting Basque pelota and the Basque language. The central display table was made with pallets from Beila Bidia in Saint-Palais.|Nuestra historia incluye proyectos de pelota vasca y apoyo al euskera. La mesa central se hizo con palés de Beila Bidia en Saint-Palais.|Euskal pilota eta euskara lagundu ditugu gure ibilbidean. Erdiko mahaia Donapaleuko Beila Bidiako paletekin egin zen.",
+  ],
+  "privacy/": [
+    "facade",
+    "|This website is hosted by GitHub Pages. We use no advertising or analytics trackers. Google Maps connects to Google when you request a map or directions.|GitHub Pages aloja la web. No usamos rastreadores de publicidad ni analítica. Google Maps se conecta al solicitar el mapa o la ruta.|GitHub Pagesen dago webgunea. Ez dugu publizitate edo analitika jarraitzailerik erabiltzen. Mapa edo bidea eskatzean Google Maps konektatzen da.",
+    "|We use details you send to respond to your request. For access, correction or deletion, email contact@euskaltek.com.|Usamos sus datos para responder a su solicitud. Para acceder, corregir o borrar sus datos, escriba a contact@euskaltek.com.|Emandako datuak zure eskaerari erantzuteko erabiltzen ditugu. Datuak ikusi, zuzendu edo ezabatzeko idatzi contact@euskaltek.com helbidera.",
+  ],
+};
+const info = sections[path];
+---
+
+{path === "contact/" ? (
+  <>
+    <section class="band">
+      <div class="wrap block intro">
+        <h1>
+          {t(
+            "|Contact & opening hours|Contacto y horario|Kontaktua eta ordutegia",
+          )}
+        </h1>
+        <Status lang={lang} />
+      </div>
+    </section>
+    <Visit full lang={lang} />
+    <section class="wrap map">
+      <img alt="Euskaltek" src={base + "media/facade.webp"} />
+      <div>
+        <h2>{t("|Find us|Cómo llegar|Nola iritsi")}</h2>
+        <p>
+          {t(
+            "|Carrefour Market car park. Load the interactive map from Google below.|Aparcamiento de Carrefour Market. Puede cargar el mapa interactivo de Google.|Carrefour Marketeko aparkalekuan. Behean Googleko mapa elkarreragilea ireki dezakezu.",
+          )}
+        </p>
+        <button class="btn" id="load-map">
+          Google Maps
+        </button>
+      </div>
+    </section>
+    <section class="wrap block">
+      <h2>{t("|Repairs|Reparaciones|Konponketak")}</h2>
+      <p class="lead">
+        {t(
+          "|Include your device model and the error message when contacting us.|Indique el modelo de su equipo y el mensaje de error.|Aipatu gailuaren modeloa eta errore mezua.",
+        )}
+      </p>
+      <a class="textlink" href="mailto:maintenance@euskaltek.com">
+        maintenance@euskaltek.com
+      </a>
+    </section>
+  </>
+) : (
+  <>
+    <section class="band">
+      <div class="wrap block split intro">
+        <div>
+          <div class="label">Saint-Jean-Pied-de-Port</div>
+          <h1>
+            {t(titles[path])}<span>.</span>
+          </h1>
+          <p>{t(info[1])}</p>
+          <a class="btn red" href={home + "contact/"}>
+            {t(titles["contact/"])} →
+          </a>
+        </div>
+        <div>
+          <img class="photo" src={base + "media/" + info[0] + ".webp"} alt="" />
+        </div>
+      </div>
+    </section>
+    <section class="wrap block">
+      <p class="lead">{t(info[2])}</p>
+      {path === "particulier/" && (
+        <div id="produits" class="grid products">
+          {[
+            "|Phones|Móviles|Mugikorrak",
+            "|Computers|Ordenadores|Ordenagailuak",
+            "|Monitors|Monitores|Pantailak",
+            "|Printers|Impresoras|Inprimagailuak",
+            "|Headphones|Auriculares|Entzungailuak",
+            "|Smart devices|Dispositivos conectados|Gailu adimendunak",
+            "|Cameras|Cámaras|Kamerak",
+            "|Supplies|Consumibles|Hornigaiak",
+          ].map((name, i) => (
+            <div>
+              <img
+                loading="lazy"
+                src={base + "media/produit-" + (i + 1) + ".webp"}
+                alt=""
+              />
+              <h3>{t(name)}</h3>
+            </div>
+          ))}
+        </div>
+      )}
+      {path === "pro/website/" && (
+        <div class="portfolio">
+          {[1, 2, 3, 4].map((i) => (
+            <img
+              alt={"Euskaltek " + i}
+              loading="lazy"
+              src={base + "media/site-" + i + ".webp"}
+            />
+          ))}
+        </div>
+      )}
+      {path === "pro/" && (
+        <a class="textlink" href={home + "pro/website/"}>
+          {t(titles["pro/website/"])} →
+        </a>
+      )}
+      {["particulier/", "pro/"].includes(path) && <Directory lang={lang} />}
+    </section>
+    {path === "a-propos/" && <Reviews lang={lang} />}
+  </>
+)}
+
+<script>
+  import "../map";
+</script>

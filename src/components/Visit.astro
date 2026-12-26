@@ -1,21 +1,76 @@
 ---
-import { Phone, Mail, Clock, ArrowUpRight } from '@lucide/astro';
-const {full=false}=Astro.props;
-const directions = 'https://www.google.com/maps/dir/?api=1&destination=Euskaltek+18+bis+avenue+du+Jai+Alai+64220+Saint-Jean-Pied-de-Port';
+import { Phone, Mail, Clock, ArrowUpRight } from "@lucide/astro";
+import { localize, root } from "../catalog";
+import { closures } from "../data/shop.json";
+const { lang = "fr", full = false } = Astro.props;
+const t = localize(lang);
 ---
-  <section id="boutique" class="wrap block split">
-    <div>
-      <h2>La boutique<span>.</span></h2>
-      <p>18 bis avenue du Jaï Alaï<br/>Centre commercial Carrefour<br/>64220 Saint-Jean-Pied-de-Port</p>
-      <a class="btn red" href={directions}>Itinéraire <ArrowUpRight/></a>
-      {!full && <a class="textlink" href={import.meta.env.BASE_URL+'contact/'}>Plan et contacts <ArrowUpRight/></a>}
+
+<section id="boutique" class="wrap block split">
+  <div>
+    <h2>
+      {t("La boutique|The shop|La tienda|Denda")}<span>.</span>
+    </h2>
+    <p>
+      18 bis avenue du Jaï Alaï
+      <br />
+      Centre commercial Carrefour
+      <br />
+      64220 Saint-Jean-Pied-de-Port
+    </p>
+    <a
+      class="btn red"
+      href="https://www.google.com/maps/dir/?api=1&destination=Euskaltek+18+bis+Avenue+du+Jai+Alai+64220+Saint-Jean-Pied-de-Port"
+    >
+      {t("Itinéraire|Directions|Cómo llegar|Nola iritsi")} <ArrowUpRight />
+    </a>
+    {!full && (
+      <a class="textlink" href={root(lang) + "contact/"}>
+        {t(
+          "Plan et contacts|Map and contact|Mapa y contacto|Mapa eta kontaktua",
+        )}{" "}
+        <ArrowUpRight />
+      </a>
+    )}
+  </div>
+  <div>
+    <h3>
+      <Clock />
+      {t("Horaires d’ouverture|Opening hours|Horario|Ordutegia")}
+    </h3>
+    <dl>
+      <div>
+        <dt>
+          {t(
+            "Lundi au vendredi|Mon – Fri|Lunes a viernes|Astelehenetik ostiralera",
+          )}
+        </dt>
+        <dd>9:00 – 12:00 / 14:00 – 19:00</dd>
+      </div>
+      <div>
+        <dt>{t("Samedi|Saturday|Sábado|Larunbata")}</dt>
+        <dd>9:00 – 12:00 / 14:00 – 18:00</dd>
+      </div>
+      <div>
+        <dt>{t("Dimanche|Sunday|Domingo|Igandea")}</dt>
+        <dd>{t("Fermé|Closed|Cerrado|Itxita")}</dd>
+      </div>
+      {closures.map((d) => (
+        <div>
+          <dt>{d}</dt>
+          <dd>{t("Fermé|Closed|Cerrado|Itxita")}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="actions">
+      <a href="tel:+33559376719">
+        <Phone />
+        +33 5 59 37 67 19
+      </a>
+      <a href="mailto:contact@euskaltek.com">
+        <Mail />
+        contact@euskaltek.com
+      </a>
     </div>
-    <div><h3><Clock/> Horaires d’ouverture</h3>
-      <dl>
-        <div><dt>Lundi au vendredi</dt><dd>9h – 12h / 14h – 19h</dd></div>
-        <div><dt>Samedi</dt><dd>9h – 12h / 14h – 18h</dd></div>
-        <div><dt>Dimanche</dt><dd>Fermé</dd></div>
-      </dl>
-      <div class="actions"><a href="tel:+33559376719"><Phone/>05 59 37 67 19</a><a href="mailto:contact@euskaltek.com"><Mail/>contact@euskaltek.com</a></div>
-    </div>
-  </section>
+  </div>
+</section>

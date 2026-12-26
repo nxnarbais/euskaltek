@@ -1,0 +1,87 @@
+---
+import { root, localize, services } from "../catalog";
+import Artwork from "./Artwork.astro";
+import Directory from "./Directory.astro";
+const { lang, index } = Astro.props;
+const t = localize(lang),
+  home = root(lang),
+  s = services[index];
+const faq = [
+  [s.question, s.answer],
+  [
+    "Quel est le prix ?|How much does it cost?|¿Cuánto cuesta?|Zein da prezioa?",
+    "Le coût dépend de la prestation, des pièces et du déplacement éventuel. Demandez le montant du diagnostic et une estimation avant toute intervention.|Cost depends on work, parts and travel. Ask for the diagnostic fee and an estimate before work starts.|El precio varía según el trabajo, las piezas y el desplazamiento. Pregunte por el diagnóstico y el presupuesto antes de empezar.|Lanak, piezek eta joan-etorriek baldintzatzen dute prezioa. Eskatu diagnostikoaren prezioa eta aurrekontua hasi aurretik.",
+  ],
+  [
+    "Quel délai prévoir ?|How long will it take?|¿Cuánto tarda?|Zenbat denbora behar da?",
+    "Le délai varie selon le planning et la disponibilité du matériel. Appelez avant de vous déplacer si vous avez une échéance.|Timing depends on appointments and equipment availability. Call before visiting if you have a deadline.|Depende de la agenda y de la disponibilidad del material. Llame antes de venir si tiene una fecha límite.|Agenda eta materialen arabera aldatzen da. Epe zehatza izanez gero, deitu etorri aurretik.",
+  ],
+  [
+    "Quelle garantie s’applique ?|What about warranty coverage?|¿Qué garantía hay?|Zer berme dago?",
+    "Apportez la facture et la référence du produit. Demandez à la boutique les conditions précises pour votre appareil, les pièces et la prestation.|Bring your receipt and model number. Ask the shop about the specific terms for your device, parts and service.|Traiga la factura y la referencia. Consulte las condiciones de su equipo, piezas y servicio.|Ekarri faktura eta modeloa. Galdetu dendari gailuaren, piezen eta zerbitzuaren baldintzak.",
+  ],
+];
+---
+
+<section class="band">
+  <div class="wrap block split intro service">
+    <div>
+      <div class="label">Saint-Jean-Pied-de-Port</div>
+      <h1>
+        {t(s.name)}<span>.</span>
+      </h1>
+      <p>{t(s.intro)}</p>
+      <a class="btn red" href={home + "contact/"}>
+        {t(
+          "Contacter la boutique|Contact the shop|Contactar|Jarri harremanetan",
+        )}{" "}
+        →
+      </a>
+    </div>
+    <div>
+      <Artwork index={index} />
+    </div>
+  </div>
+</section>
+<section class="wrap block">
+  <h2>
+    {t(
+      index < 2
+        ? "La réparation en trois étapes|Repair in three steps|Reparación en tres pasos|Konponketa hiru urratsetan"
+        : "Votre projet en trois étapes|Three steps to get started|Tres pasos para empezar|Hasteko hiru urrats",
+    )}<span>.</span>
+  </h2>
+  <ol class="steps">
+    {s.steps.map((line: string) => (
+      <li>{t(line)}</li>
+    ))}
+  </ol>
+</section>
+<section class="band">
+  <div class="wrap block split">
+    <div>
+      <h2>
+        {t(
+          "Questions fréquentes|Common questions|Preguntas frecuentes|Ohiko galderak",
+        )}<span>.</span>
+      </h2>
+      <a class="textlink" href="tel:+33559376719">
+        +33 5 59 37 67 19
+      </a>
+    </div>
+    <div class="faq">
+      {faq.map(([q, a]) => (
+        <details>
+          <summary>{t(q)}</summary>
+          <p>{t(a)}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<section class="wrap block">
+  <h2>
+    {t("Tous les services|All services|Todos los servicios|Zerbitzu guztiak")}<span>.</span>
+  </h2>
+  <Directory lang={lang} />
+</section>

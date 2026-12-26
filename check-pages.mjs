@@ -7,7 +7,9 @@ const root = new URL(
 const urls = readdirSync("dist", { recursive: true })
   .filter((p) => p.endsWith("index.html"))
   .map((p) => new URL(p.replace(/index.html$/, ""), root).href);
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch(
+  process.env.CI ? {} : { channel: "chrome" },
+);
 const issues = [],
   targets = new Set(),
   fragments = [];

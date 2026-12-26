@@ -1,6 +1,12 @@
 ---
-const {items}=Astro.props;
+const { items } = Astro.props;
 ---
+
 <div class="topics">
-{items.map(([heading,text]:string[])=><div><h3>{heading}</h3><p>{text}</p></div>)}
+  {items.map(([heading, text]: string[]) => (
+    <div>
+      <h3>{heading}</h3>
+      <p>{text}</p>
+    </div>
+  ))}
 </div>

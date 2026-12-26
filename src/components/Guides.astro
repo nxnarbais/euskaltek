@@ -1,0 +1,114 @@
+---
+import { root, localize } from "../catalog";
+import { news } from "../data/shop.json";
+const { lang, camino } = Astro.props;
+const t = localize(lang),
+  home = root(lang);
+const entries = camino
+  ? [
+      [
+        "Connexion en Espagne|Connecting in Spain|Conexión en España|Konexioa Espainian",
+        "Vérifiez que votre forfait couvre la France et l’Espagne. Comparez les données incluses en itinérance et la date de fin de validité de votre SIM prépayée.|Check that your plan covers France and Spain. Compare roaming data allowances and the expiry date of your prepaid SIM.|Compruebe que su tarifa cubre Francia y España. Revise los datos en itinerancia y la caducidad de la SIM de prepago.|Egiaztatu tarifak Frantzia eta Espainia hartzen dituela. Begiratu ibiltaritzako datuak eta aurreordainketako SIM txartelaren iraungitze data.",
+      ],
+      [
+        "Cartes hors ligne|Offline maps|Mapas sin conexión|Lineaz kanpoko mapak",
+        "En Wi-Fi, téléchargez la carte de votre prochaine étape. Testez le trajet en mode avion et enregistrez l’adresse du prochain hébergement.|Download the next stage on Wi-Fi. Test the map in airplane mode and save the address of your next accommodation.|Descargue la siguiente etapa con wifi. Pruebe el mapa en modo avión y guarde la dirección de su alojamiento.|Deskargatu hurrengo etapako mapa wifi bidez. Probatu hegazkin moduan eta gorde ostatuaren helbidea.",
+      ],
+      [
+        "Batterie et câbles|Power and cables|Batería y cables|Bateria eta kableak",
+        "Testez ensemble chargeur, câble et batterie externe. Apportez votre téléphone pour vérifier les connecteurs. Appelez avant votre départ pour connaître les disponibilités.|Test the charger, cable and power bank together. Bring your phone to check connectors. Call before leaving to check stock.|Pruebe el cargador, el cable y la batería externa juntos. Traiga su móvil para comprobar los conectores. Llame para confirmar existencias.|Probatu kargagailua, kablea eta kanpoko bateria elkarrekin. Ekarri telefonoa konektoreak ikusteko. Deitu zer dagoen jakiteko.",
+      ],
+    ]
+  : [
+      [
+        "Changer de téléphone sans perdre ses photos|Moving photos to a new phone|Cambiar de móvil sin perder fotos|Argazkiak telefono berrira pasatzea",
+        "Copiez les photos sur un ordinateur ou dans votre espace en ligne. Ouvrez quelques images depuis la copie. Vérifiez ensuite les contacts et les conversations sur le nouveau téléphone avant d’effacer l’ancien.|Copy your photos to a computer or cloud storage. Open several from the copy. Check contacts and messages on the new phone before erasing the old one.|Copie sus fotos al ordenador o a la nube. Abra varias fotos desde la copia. Compruebe los contactos y los mensajes en el nuevo móvil antes de borrar el anterior.|Kopiatu argazkiak ordenagailuan edo hodeian. Ireki kopiatutako irudi batzuk. Egiaztatu kontaktuak eta mezuak mugikor berrian zaharra ezabatu aurretik.",
+      ],
+      [
+        "Identifier une zone sans Wi-Fi|Finding a Wi-Fi dead spot|Detectar zonas sin wifi|Wifi estaldura aztertzea",
+        "Sur le même appareil, ouvrez une page près de la box puis dans la pièce concernée. Recommencez sur un second appareil. Si la connexion baisse seulement dans cette pièce, notez les murs et les étages qui la séparent de la box.|Load a page near the router and again in the affected room. Repeat with another device. If only that room is slow, count walls and floors between it and the router.|Abra una página junto al rúter y luego en la habitación afectada. Repita con otro equipo. Si solo falla en esa habitación, cuente las paredes y plantas hasta el rúter.|Ireki orri bat bideratzailearen ondoan eta gero arazoa dagoen gelan. Errepikatu beste gailu batekin. Han bakarrik bada motela, zenbatu tarteko hormak eta solairuak.",
+      ],
+      [
+        "Choisir un casque en boutique|Choosing headphones|Elegir auriculares|Entzungailuak aukeratzea",
+        "Pour les appels, testez le micro. Pour le voyage, comparez le poids et l’autonomie. Vérifiez la prise ou le Bluetooth de votre appareil avant de choisir.|Test the microphone for calls. For travel, compare weight and battery life. Check your device’s audio port or Bluetooth before buying.|Pruebe el micrófono para llamadas. Para viajar, compare el peso y la autonomía. Compruebe la conexión de audio o Bluetooth.|Probatu mikrofonoa deietarako. Bidaiatzeko, alderatu pisua eta autonomia. Egiaztatu audio konexioa edo Bluetootha erosi aurretik.",
+      ],
+    ];
+---
+
+<section class="band">
+  <div class="wrap block split intro">
+    <div>
+      <div class="label">Euskaltek · Saint-Jean-Pied-de-Port</div>
+      <h1>
+        {t(
+          camino
+            ? "Sur le chemin de Saint-Jacques|Camino tech support|Tecnología para el Camino|Teknologia Donejakue bidean"
+            : "Guides et nouveautés|Guides & news|Guías y novedades|Gidak eta berriak",
+        )}<span>.</span>
+      </h1>
+      <a class="btn red" href={home + (camino ? "contact/" : "camino/")}>
+        {camino
+          ? t(
+              "Horaires et accès|Shop hours & directions|Horario y ubicación|Ordutegia eta kokapena",
+            )
+          : "Camino de Santiago"}{" "}
+        →
+      </a>
+    </div>
+    <div>
+      <img
+        class="photo"
+        alt=""
+        src={
+          import.meta.env.BASE_URL +
+          "media/" +
+          (camino
+            ? "1804-el-camino-simcard-data-phone-camino-santiago-de-compostela"
+            : "produit-5") +
+          ".webp"
+        }
+      />
+    </div>
+  </div>
+</section>
+<section class="wrap block prose">
+  {!camino && (
+    <div>
+      <h2>{t("Vie de la boutique|Shop news|Noticias|Dendako berriak")}</h2>
+      {news.map((item: { title: string; body: string; date: string }) => (
+        <div lang="fr">
+          <time>{item.date}</time>
+          <h3>{item.title}</h3>
+          <p style="white-space:pre-line">{item.body}</p>
+        </div>
+      ))}
+      <time>26/12/2026</time>
+      <p>
+        {t(
+          "Nouveau sur le site, préparez votre visite en consultant les étapes de réparation de votre appareil. Les pèlerins ont aussi leur guide en quatre langues.|New on our site, check the repair steps before visiting. Pilgrims also have a guide in four languages.|Ya puede consultar los pasos de reparación antes de venir y la guía para peregrinos en cuatro idiomas.|Ikusi konponketa urratsak etorri aurretik. Erromesentzako gida ere badugu lau hizkuntzatan.",
+        )}
+      </p>
+      <a class="textlink" href={home + "#repairs"}>
+        {t("Réparations|Repairs|Reparaciones|Konponketak")} →
+      </a>
+    </div>
+  )}
+  {entries.map(([title, text]) => (
+    <section>
+      <h2>{t(title)}</h2>
+      <p>{t(text)}</p>
+    </section>
+  ))}
+  <a class="textlink" href={home + "services/telephonie/"}>
+    {t(
+      "Forfaits et cartes SIM|Mobile plans & SIM cards|Tarifas y SIM|Tarifak eta SIM txartelak",
+    )}{" "}
+    →
+  </a>
+  <a class="textlink" href={import.meta.env.BASE_URL + "blog/"}>
+    {t(
+      "Archives en français|Archive in French|Archivo en francés|Artxiboa frantsesez",
+    )}{" "}
+    · 2018–2021 →
+  </a>
+</section>

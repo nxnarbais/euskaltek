@@ -1,0 +1,17 @@
+---
+import { localize, root, services } from "../catalog";
+import Artwork from "./Artwork.astro";
+import { ArrowUpRight } from "@lucide/astro";
+const { lang = "fr" } = Astro.props;
+const t = localize(lang);
+---
+
+<div class="directory">
+  {services.map((s, i) => (
+    <a href={root(lang) + "services/" + s.slug + "/"}>
+      <Artwork index={i} />
+      <strong>{t(s.name)}</strong>
+      <ArrowUpRight size={18} />
+    </a>
+  ))}
+</div>

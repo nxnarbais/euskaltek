@@ -1,4 +1,5 @@
 ---
+import Directory from '../../components/Directory.astro';
 import Layout from '../../layouts/Layout.astro';
 import Intro from '../../components/Intro.astro';
 import Topics from '../../components/Topics.astro';
@@ -14,7 +15,7 @@ const items=[
 ---
 <Layout title="Services et formations pour les professionnels" description={description}>
   <Intro label="Professionnels" title="L’informatique de votre équipe" description={description} image="boutique" alt="Ordinateur et espace de travail" action="Parler de mon projet"/>
-  <section class="wrap block"><h2>Conseil et maintenance<span>.</span></h2><Topics items={items}/></section>
+  <section class="wrap block"><h2>Conseil et maintenance<span>.</span></h2><Directory/><Topics items={items}/></section>
   <section class="band"><div class="wrap block">
     <h2>Formations sur mesure<span>.</span></h2>
     <p class="lead">Apportez un exemple de tâche qui vous prend du temps. Nous définissons ensemble le niveau de départ, les objectifs et le déroulement des séances.</p>

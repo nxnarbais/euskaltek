@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Euskaltek · Publication</title>
+    <style>
+      body {
+        max-width: 760px;
+        margin: 36px auto;
+        padding: 0 20px;
+        background: #fffdf7;
+        color: #103e34;
+        font: 17px/1.5 system-ui;
+      }
+      h1 {
+        letter-spacing: -0.05em;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      section {
+        border: 1px solid #d5ded4;
+        background: white;
+        padding: 22px;
+        border-radius: 20px;
+        margin-top: 24px;
+      }
+      button {
+        background: #103e34;
+        color: white;
+        border: 0;
+        border-radius: 22px;
+        font: inherit;
+        cursor: pointer;
+        padding: 9px 16px;
+        margin: 6px 6px 6px 0;
+      }
+      button[type="submit"] {
+        background: #c52e20;
+      }
+      label {
+        display: block;
+        margin-bottom: 12px;
+      }
+      input,
+      textarea {
+        font: inherit;
+        width: 100%;
+        border: 1px solid #87978c;
+        border-radius: 8px;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+      textarea {
+        min-height: 130px;
+      }
+      fieldset {
+        border: 0;
+        border-bottom: 1px solid #ddd;
+        padding: 12px 0;
+        margin-bottom: 12px;
+      }
+      footer {
+        background: #fffdf7;
+        position: sticky;
+        bottom: 0;
+        padding: 14px 0;
+      }
+      output {
+        color: #982714;
+        font-weight: 600;
+      }
+      small {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Euskaltek · Publication</h1>
+    <p>
+      Les actualités paraissent sur la page Conseils dans leur langue d’origine.
+      Les fermetures modifient les horaires affichés et le statut de la boutique
+      pour la journée entière.
+    </p>
+    <form hidden>
+      <section>
+        <h2>Fermetures exceptionnelles</h2>
+        <div id="closures"></div>
+        <button type="button" id="day">Ajouter une date</button>
+      </section>
+      <section>
+        <h2>Actualités</h2>
+        <div id="news"></div>
+        <button type="button" id="add">Ajouter une actualité</button>
+      </section>
+      <footer>
+        <button type="submit">Publier les modifications</button
+        ><small
+          >La date de l’article est informative. Toute publication est
+          immédiate, sans programmation.</small
+        >
+      </footer>
+    </form>
+    <output role="status">Chargement…</output>
+    <script nonce="NONCE">
+      const form = document.querySelector("form"),
+        out = document.querySelector("output"),
+        submit = form.querySelector("button[type=submit]");
+      let data;
+      function row(item = {}, day = false) {
+        const el = document.createElement("fieldset");
+        for (const [name, text] of Object.entries(
+          day
+            ? { date: "Date" }
+            : { date: "Date", title: "Titre", body: "Texte" },
+        )) {
+          const label = document.createElement("label");
+          label.textContent = text;
+          const input = document.createElement(
+            name === "body" ? "textarea" : "input",
+          );
+          if (name === "date") input.type = "date";
+          else input.maxLength = name === "title" ? 120 : 2000;
+          input.name = name;
+          input.value = item[name] || "";
+          input.required = true;
+          label.append(input);
+          el.append(label);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "Retirer";
+        btn.onclick = () => el.remove();
+        el.append(btn);
+        document.querySelector(day ? "#closures" : "#news").append(el);
+      }
+      document.querySelector("#add").onclick = () =>
+        row({
+          date: new Date().toLocaleDateString("sv-SE", {
+            timeZone: "Europe/Paris",
+          }),
+        });
+      document.querySelector("#day").onclick = () => row({}, true);
+      async function load() {
+        data = await fetch("/data").then((r) => r.json());
+        if (data.error) {
+          out.textContent = data.error;
+          return;
+        }
+        for (const id of ["news", "closures"])
+          document.getElementById(id).replaceChildren();
+        data.closures.forEach((date) => row({ date }, true));
+        data.news.forEach((n) => row(n));
+        form.hidden = false;
+        out.textContent = data.demo ? "Simulation locale" : "";
+      }
+      const read = (id) =>
+        Array.from(form.querySelectorAll("#" + id + " fieldset"), (el) =>
+          Object.fromEntries(
+            Array.from(el.querySelectorAll("input,textarea"), (i) => [
+              i.name,
+              i.value,
+            ]),
+          ),
+        );
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        if (
+          !confirm(
+            data.demo
+              ? "Tester les modifications ?"
+              : "Publier sur le site public et retirer les éléments supprimés ?",
+          )
+        )
+          return;
+        submit.disabled = true;
+        try {
+          const result = await fetch("/data", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Editor": "NONCE",
+            },
+            body: JSON.stringify({
+              sha: data.sha,
+              news: read("news"),
+              closures: read("closures").map((d) => d.date),
+            }),
+          }).then((r) => r.json());
+          if (result.error) out.textContent = result.error;
+          else {
+            await load();
+            out.textContent = data.demo
+              ? "Simulation réussie"
+              : "Modifications enregistrées. La mise en ligne prend quelques minutes.";
+          }
+        } catch {
+          out.textContent = "Connexion interrompue.";
+        } finally {
+          submit.disabled = false;
+          out.scrollIntoView();
+        }
+      };
+      load().catch(() => (out.textContent = "Connexion interrompue."));
+    </script>
+  </body>
+</html>

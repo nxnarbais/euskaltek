@@ -1,0 +1,52 @@
+---
+import Holidays from "date-holidays";
+import { closures } from "../data/shop.json";
+import { localize, root } from "../catalog";
+const { lang } = Astro.props;
+const t = localize(lang);
+const calendar = new Holidays("FR");
+const holidays = [0, 1, 2].flatMap((n) =>
+  calendar
+    .getHolidays(new Date().getFullYear() + n)
+    .filter((d) => d.type === "public")
+    .map((d) => d.date.slice(0, 10)),
+);
+const labels = {
+  open: t("Ouvert jusqu’à|Open until|Abierto hasta las|Zabalik · Itxiera"),
+  later: t(
+    "Fermé · Ouverture à|Closed · Opens at|Cerrado · Abre a las|Itxita · Irekiera",
+  ),
+  holiday: t(
+    "Jour férié · Appelez avant de venir|Holiday · Call before visiting|Festivo · Llame antes de venir|Jaieguna · Deitu etorri aurretik",
+  ),
+  closed: t(
+    "Fermé · Voir les horaires|Closed · View hours|Cerrado · Ver horarios|Itxita · Ikusi ordutegia",
+  ),
+  special: t(
+    "Fermeture exceptionnelle|Special closure|Cierre excepcional|Salbuespenez itxita",
+  ),
+};
+---
+
+<a
+  class="status"
+  href={root(lang) + "contact/#boutique"}
+  data-info={JSON.stringify({ labels, closures, holidays })}
+>
+  <i></i>
+  <b>{t("Horaires|Opening hours|Horarios|Ordutegia")}</b>
+</a>
+<script>
+  import { status } from "../hours.mjs";
+  for (const el of document.querySelectorAll<HTMLElement>(".status")) {
+    const { labels, closures, holidays } = JSON.parse(el.dataset.info!);
+    function update() {
+      const [key, hour] = status(new Date(), closures, holidays);
+      el.dataset.state = String(key);
+      el.querySelector("b")!.textContent =
+        labels[key] + (hour ? " " + String(hour).padStart(2, "0") + ":00" : "");
+    }
+    update();
+    setInterval(update, 30000);
+  }
+</script>

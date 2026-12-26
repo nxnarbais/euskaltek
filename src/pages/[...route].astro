@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Home from "../components/Home.astro";
+import International from "../components/International.astro";
+import Service from "../components/Service.astro";
+import Guides from "../components/Guides.astro";
+import { languages, routes, localize, titles, services } from "../catalog";
+export function getStaticPaths() {
+  return languages.flatMap((lang) =>
+    routes
+      .filter(
+        (p) =>
+          lang !== "fr" ||
+          p.startsWith("services/") ||
+          ["camino/", "conseils/"].includes(p),
+      )
+      .map((path) => ({
+        params: {
+          route: ((lang === "fr" ? "" : lang + "/") + path).slice(0, -1),
+        },
+        props: { lang, path },
+      })),
+  );
+}
+const { lang, path } = Astro.props;
+const t = localize(lang);
+const index = services.findIndex((s) => path === "services/" + s.slug + "/");
+const title =
+  (path
+    ? t(titles[path])
+    : t(
+        "|Computers and phones|Informática y telefonía|Informatika eta telefonia",
+      )) + " · Saint-Jean-Pied-de-Port";
+const description =
+  index >= 0
+    ? t(services[index].intro)
+    : title +
+      " — Euskaltek · " +
+      t(
+        "Boutique et services au Pays basque|Shop and services in the Basque Country|Tienda y servicios en el País Vasco|Denda eta zerbitzuak Euskal Herrian",
+      );
+---
+
+<Layout lang={lang} title={title} description={description}>
+  {!path ? (
+    <Home lang={lang} />
+  ) : index >= 0 ? (
+    <Service lang={lang} index={index} />
+  ) : ["camino/", "conseils/"].includes(path) ? (
+    <Guides lang={lang} camino={path === "camino/"} />
+  ) : (
+    <International lang={lang} path={path} />
+  )}
+</Layout>

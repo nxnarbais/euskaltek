@@ -1,9 +1,21 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
 ---
-<Layout title="Merci • Milesker" description="Retrouvez les coordonnées d’Euskaltek.">
-  <div class="wrap block intro"><h1>Merci, milesker<span>.</span></h1>
-    <p>Merci de votre confiance. Pour toute question ou pour suivre votre demande, contactez la boutique.</p>
-    <a class="textlink" href={import.meta.env.BASE_URL+'contact/'}>Contact et horaires →</a>
+
+<Layout
+  title="Merci • Milesker"
+  description="Retrouvez les coordonnées d’Euskaltek."
+>
+  <div class="wrap block intro">
+    <h1>
+      Merci, milesker<span>.</span>
+    </h1>
+    <p>
+      Merci de votre confiance. Pour toute question ou pour suivre votre
+      demande, contactez la boutique.
+    </p>
+    <a class="textlink" href={import.meta.env.BASE_URL + "contact/"}>
+      Contact et horaires →
+    </a>
   </div>
 </Layout>

@@ -1,15 +1,10 @@
+import {languages,routes as localized} from "../catalog";
 import { posts } from "../archive";
 import type { APIRoute } from "astro";
 
 export const GET: APIRoute = ({ site }) => {
   const routes = [
-    "",
-    "particulier/",
-    "pro/",
-    "pro/website/",
-    "a-propos/",
-    "contact/",
-    "privacy/",
+    ...languages.flatMap(lang=>localized.map(route=>(lang==='fr'?'':lang+'/')+route)),
     "blog/",
     ...posts.map((p) => "blog/" + p.slug + "/"),
   ];

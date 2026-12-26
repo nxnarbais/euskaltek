@@ -1,17 +1,38 @@
 ---
-const {featured=false}=Astro.props;
-const groups=[
- ['Téléphones','Smartphones, mobiles à touches, cartes SIM et recharges.'],
- ['Ordinateurs','PC fixes et portables, claviers, souris et stockage externe.'],
- ['Écrans','Moniteurs et câbles pour un second écran à la maison.'],
- ['Impression','Imprimantes, cartouches et toners selon votre modèle.'],
- ['Audio','Casques, écouteurs et enceintes Bluetooth.'],
- ['Objets connectés','Bracelets, lampes et accessoires pour la maison.'],
- ['Photo & accessoires','Appareils photo, cartes mémoire, trépieds et supports.'],
- ['Consommables','Papier, piles et petites fournitures du quotidien.']
-]
+const { featured = false } = Astro.props;
+const groups = [
+  ["Téléphones", "Smartphones, mobiles à touches, cartes SIM et recharges."],
+  [
+    "Ordinateurs",
+    "PC fixes et portables, claviers, souris et stockage externe.",
+  ],
+  ["Écrans", "Moniteurs et câbles pour un second écran à la maison."],
+  ["Impression", "Imprimantes, cartouches et toners selon votre modèle."],
+  ["Audio", "Casques, écouteurs et enceintes Bluetooth."],
+  ["Objets connectés", "Bracelets, lampes et accessoires pour la maison."],
+  [
+    "Photo & accessoires",
+    "Appareils photo, cartes mémoire, trépieds et supports.",
+  ],
+  ["Consommables", "Papier, piles et petites fournitures du quotidien."],
+];
 ---
+
 <div class="grid products">
-  {groups.map(([name,body],i)=>(!featured || [0,1,3,4].includes(i)) &&
-    <div><img loading="lazy" alt="" src={import.meta.env.BASE_URL+'media/produit-'+(i+1)+'.webp'}/><h3>{name}</h3>{!featured && <p>{body}</p>}</div>)}
+  {groups.map(
+    ([name, body], i) =>
+      (!featured || [0, 1, 3, 4].includes(i)) && (
+        <div>
+          <img
+            loading="lazy"
+            alt=""
+            src={
+              import.meta.env.BASE_URL + "media/produit-" + (i + 1) + ".webp"
+            }
+          />
+          <h3>{name}</h3>
+          {!featured && <p>{body}</p>}
+        </div>
+      ),
+  )}
 </div>

@@ -1,56 +1,211 @@
 ---
-import '@fontsource-variable/manrope';
-import '../style.css';
-import { Phone, Menu, X, ArrowUp } from '@lucide/astro';
-const {title,description}=Astro.props;
-const base=import.meta.env.BASE_URL;
-const links=[['','Accueil'],['particulier/','Particuliers'],['pro/','Professionnels'],['blog/','Actualités'],['a-propos/','La boutique'],['contact/','Contact']];
-const path=Astro.url.pathname.slice(base.length);
+import "@fontsource-variable/manrope";
+import "../style.css";
+import "../site.css";
+import { Phone, Menu, X, ArrowUp, ChevronDown } from "@lucide/astro";
+import {
+  root,
+  localize,
+  languages,
+  names,
+  navigation,
+  routes,
+  titles,
+} from "../catalog";
+import { schedule } from "../hours.mjs";
+import { closures } from "../data/shop.json";
+const { title, description, lang = "fr" } = Astro.props;
+const t = localize(lang),
+  base = import.meta.env.BASE_URL,
+  home = root(lang);
+const path = Astro.url.pathname.slice(home.length);
+const alt = routes.includes(path) ? path : "conseils/";
+const url = (p: string) => new URL(p, Astro.site).href;
+const canonical = url(Astro.url.pathname);
+const store = {
+  "@context": "https://schema.org",
+  "@type": "ElectronicsStore",
+  "@id": url(base) + "#shop",
+  name: "Euskaltek",
+  url: url(base),
+  telephone: "+33559376719",
+  email: "contact@euskaltek.com",
+  image: url(base + "media/facade.webp"),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "18 bis avenue du Jaï Alaï",
+    addressLocality: "Saint-Jean-Pied-de-Port",
+    postalCode: "64220",
+    addressCountry: "FR",
+  },
+  openingHoursSpecification: schedule.flatMap((slots, i) =>
+    slots.map(([a, b]) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ][i],
+      opens: String(a).padStart(2, "0") + ":00",
+      closes: b + ":00",
+    })),
+  ),
+  specialOpeningHoursSpecification: closures.map((day) => ({
+    "@type": "OpeningHoursSpecification",
+    validFrom: day,
+    validThrough: day,
+    opens: "00:00",
+    closes: "00:00",
+  })),
+};
 ---
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>{title} | Euskaltek</title>
-  <meta name="description" content={description}/>
-  {path==='' && <link rel="preload" as="image" href={base+"bureau.webp"} fetchpriority="high"/>}
-  <link rel="icon" href={base+'lauburu.svg'}/>
-  <link rel="sitemap" href={base+'sitemap.xml'} type="application/xml"/>
-  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>
-</head>
-<body id="accueil">
-<header>
-  <div class="wrap bar">
-    <a class="brand" href={base}><img width="42" height="42" src={base+'lauburu.svg'} alt=""/>Euskaltek</a>
-    <nav id="navigation" aria-label="Navigation principale">
-      {links.map(([id,label])=><a href={base+id} aria-current={(id ? path.startsWith(id) : !path) ? "page" : undefined}>{label}</a>)}
-    </nav>
-    <a class="btn phone" href="tel:+33559376719"><Phone size={18}/>05 59 37 67 19</a>
-    <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><Menu/><X/></button>
-  </div>
-</header>
-<main>
 
-<slot/>
-</main>
-<footer class="wrap">
-  <strong>© {new Date().getFullYear()} Euskaltek</strong>
-  <a href={base+'pro/website/'}>Création de sites web</a>
-  <a href={base+'privacy/'}>Confidentialité</a>
-  <a href={base+'contact/'}>Contact et horaires</a>
-  <a href="#accueil">Haut de page <ArrowUp/></a>
-</footer>
-<script>
-  const menu = document.querySelector('#menu')!;
-  const nav = document.querySelector('nav')!;
-  function toggle(open:boolean) {
-    menu.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('open',open);
-  }
-  menu.addEventListener('click',()=>toggle(!nav.classList.contains('open')));
-  nav.addEventListener('click',()=>toggle(false));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
-</script>
-</body>
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Euskaltek</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={base + "lauburu.svg"} />
+    <link rel="sitemap" href={base + "sitemap.xml"} type="application/xml" />
+    <link rel="canonical" href={canonical} />
+    {path === alt &&
+      languages.map((l) => (
+        <link rel="alternate" hreflang={l} href={url(root(l) + path)} />
+      ))}
+    {!path && (
+      <link
+        rel="preload"
+        as="image"
+        href={base + "bureau.webp"}
+        fetchpriority="high"
+      />
+    )}
+    <meta
+      property="og:type"
+      content={path.startsWith("blog/") ? "article" : "website"}
+    />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title + " • Euskaltek"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={url(base + "share.jpg")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(store)}
+    ></script>
+  </head>
+  <body id="accueil">
+    <a class="skip" href="#main">
+      {t("Aller au contenu|Skip to content|Saltar al contenido|Edukira joan")}
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={home}>
+          <img width="42" height="42" src={base + "lauburu.svg"} alt="" />
+          Euskaltek
+        </a>
+        <nav
+          id="navigation"
+          aria-label={t(
+            "Navigation principale|Main menu|Menú principal|Menu nagusia",
+          )}
+        >
+          {navigation.map(([id, label]) => (
+            <a href={home + id} aria-current={path === id ? "page" : undefined}>
+              {t(label)}
+            </a>
+          ))}
+        </nav>
+        <details class="language">
+          <summary
+            aria-label={
+              lang.toUpperCase() + " · " + names[languages.indexOf(lang)]
+            }
+          >
+            {lang.toUpperCase()}
+            <ChevronDown size={15} />
+          </summary>
+          <div>
+            {languages.map((l, i) => (
+              <a
+                lang={l}
+                hreflang={l}
+                href={root(l) + (lang === l ? path : alt)}
+              >
+                {names[i]}
+              </a>
+            ))}
+          </div>
+        </details>
+        <a
+          class="btn phone"
+          href="tel:+33559376719"
+        >
+          <Phone size={18} />
+          {lang === "fr" ? "05 59 37 67 19" : "+33 5 59 37 67 19"}
+        </a>
+        <button
+          id="menu"
+          aria-label="Menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+        >
+          <Menu />
+          <X />
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <strong>© {new Date().getFullYear()} Euskaltek</strong>
+      {["camino/", "pro/website/", "privacy/", "contact/"].map((p) => (
+        <a href={home + p}>{t(titles[p])}</a>
+      ))}
+      <a href="#accueil">
+        {t("Haut de page|Top|Subir|Gora")} <ArrowUp />
+      </a>
+    </footer>
+    <script>
+      const menu = document.querySelector("#menu") as HTMLButtonElement;
+      const nav = document.querySelector("nav")!;
+      const picker = document.querySelector<HTMLDetailsElement>(".language")!;
+      function toggle(open: boolean) {
+        menu.setAttribute("aria-expanded", String(open));
+        nav.classList.toggle("open", open);
+        if (open) {
+          picker.open = false;
+          nav.querySelector("a")?.focus();
+        }
+      }
+      menu.onclick = () => toggle(!nav.classList.contains("open"));
+      picker.ontoggle = () => {
+        if (picker.open) toggle(false);
+      };
+      document.addEventListener("click", (e) => {
+        const target = e.target as Element;
+        if (!picker.contains(target)) picker.open = false;
+        if (!menu.contains(target)) toggle(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (picker.open) {
+            picker.open = false;
+            picker.querySelector("summary")?.focus();
+          }
+          if (nav.classList.contains("open")) {
+            toggle(false);
+            menu.focus();
+          }
+        }
+      });
+    </script>
+  </body>
 </html>

@@ -1,0 +1,44 @@
+---
+import { localize } from "../catalog";
+const t = localize(Astro.props.lang);
+---
+
+<section class="reviews">
+  <div class="wrap">
+    <div>
+      <h2>
+        {t("Avis clients|Customer reviews|Opiniones|Bezeroen iritziak")}<span>.</span>
+      </h2>
+      <p>
+        {t(
+          "Sélection d’avis Google|Selected Google reviews|Selección de reseñas de Google|Googleko iritzi hautatuak",
+        )}
+      </p>
+      <a
+        class="textlink"
+        href="https://www.google.com/maps/search/?api=1&query=Euskaltek+Saint+Jean+Pied+de+Port"
+      >
+        Google Maps ↗
+      </a>
+    </div>
+    <div>
+      <blockquote lang="fr">
+        « Des gens qui connaissent bien leurs produits. »
+        <cite>André S. · 02/06/2026</cite>
+      </blockquote>
+      <blockquote lang="fr">
+        « Personnel serviable et très commerçant. Je recommande. »
+        <cite>Bernard Z. · 23/05/2026</cite>
+      </blockquote>
+      <a
+        class="textlink"
+        href="https://magasin.tel/f/euskaltek-telephone-et-informatique-194539/"
+      >
+        {t(
+          "Source et autres avis|Source and other reviews|Fuente y otras opiniones|Iturria eta beste iritziak",
+        )}{" "}
+        ↗
+      </a>
+    </div>
+  </div>
+</section>

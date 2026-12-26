@@ -1,32 +1,60 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Visit from '../components/Visit.astro';
+import Status from "../components/Status.astro";
+import Layout from "../layouts/Layout.astro";
+import Visit from "../components/Visit.astro";
 ---
-<Layout title="Contact, horaires et accès à Saint-Jean-Pied-de-Port" description="Appelez Euskaltek au 05 59 37 67 19 ou rendez-nous visite au centre commercial Carrefour à Saint-Jean-Pied-de-Port.">
-  <section class="band"><div class="wrap block intro"><div class="label">Saint-Jean-Pied-de-Port</div><h1>Contact et horaires<span>.</span></h1>
-    <p>Pour un dépannage, indiquez le modèle de votre appareil et le message d’erreur éventuel. Pour un projet professionnel, présentez-nous votre activité et vos besoins.</p></div></section>
-  <Visit full/>
+
+<Layout
+  title="Contact, horaires et accès à Saint-Jean-Pied-de-Port"
+  description="Appelez Euskaltek au 05 59 37 67 19 ou rendez-nous visite au centre commercial Carrefour à Saint-Jean-Pied-de-Port."
+>
+  <section class="band">
+    <div class="wrap block intro">
+      <div class="label">Saint-Jean-Pied-de-Port</div>
+      <h1>
+        Contact et horaires<span>.</span>
+      </h1>
+      <Status lang="fr" />
+      <p>
+        Pour un dépannage, indiquez le modèle de votre appareil et le message
+        d’erreur éventuel. Pour un projet professionnel, présentez-nous votre
+        activité et vos besoins.
+      </p>
+    </div>
+  </section>
+  <Visit full />
   <section class="wrap contacts">
     <h3>Vos interlocuteurs</h3>
-    <p>Pour les forfaits et les commandes, écrivez à <a href="mailto:contact@euskaltek.com">contact@euskaltek.com</a>. Pour un dépannage, utilisez <a href="mailto:maintenance@euskaltek.com">maintenance@euskaltek.com</a>.</p>
-    <a class="textlink" href={import.meta.env.BASE_URL+'a-propos/'}>Découvrir la boutique et son histoire →</a>
+    <p>
+      Pour les forfaits et les commandes, écrivez à{" "}
+      <a href="mailto:contact@euskaltek.com">contact@euskaltek.com</a>. Pour un
+      dépannage, utilisez{" "}
+      <a href="mailto:maintenance@euskaltek.com">maintenance@euskaltek.com</a>.
+    </p>
+    <a class="textlink" href={import.meta.env.BASE_URL + "a-propos/"}>
+      Découvrir la boutique et son histoire →
+    </a>
   </section>
   <section class="wrap map">
-    <img alt="Façade du magasin Euskaltek, photo d’archive" src={import.meta.env.BASE_URL+'media/facade.webp'}/>
-    <div><h2>Plan d’accès<span>.</span></h2>
-      <p>Retrouvez-nous sur le parking du Carrefour Market, avenue du Jaï Alaï. La carte interactive est fournie par Google et se charge à votre demande.</p>
-      <button class="btn" id="load-map">Afficher la carte Google Maps</button>
+    <img
+      alt="Façade du magasin Euskaltek, photo d’archive"
+      src={import.meta.env.BASE_URL + "media/facade.webp"}
+    />
+    <div>
+      <h2>
+        Plan d’accès<span>.</span>
+      </h2>
+      <p>
+        Retrouvez-nous sur le parking du Carrefour Market, avenue du Jaï Alaï.
+        La carte interactive est fournie par Google et se charge à votre
+        demande.
+      </p>
+      <button class="btn" id="load-map">
+        Afficher la carte Google Maps
+      </button>
     </div>
   </section>
   <script>
-    document.querySelector('#load-map')?.addEventListener('click',event=>{
-      const frame=document.createElement('iframe');
-      frame.title='Plan d’accès à Euskaltek';
-      frame.src='https://maps.google.com/maps?q=Euskaltek%2018%20bis%20avenue%20du%20Jai%20Alai%2064220%20Saint-Jean-Pied-de-Port&z=16&output=embed';
-      (event.currentTarget as HTMLElement).closest('.map')?.querySelector('img')?.replaceWith(frame);
-      (event.currentTarget as HTMLElement).remove();
-      frame.focus();
-      frame.scrollIntoView({block:'center'});
-    });
+    import "../map";
   </script>
 </Layout>

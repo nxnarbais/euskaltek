@@ -1,34 +1,131 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Intro from '../components/Intro.astro';
-import Topics from '../components/Topics.astro';
-const base=import.meta.env.BASE_URL;
-const description="À Saint-Jean-Pied-de-Port, Euskaltek accueille les habitants, les professionnels et les voyageurs qui traversent le Pays basque.";
+import Reviews from "../components/Reviews.astro";
+import Layout from "../layouts/Layout.astro";
+import Intro from "../components/Intro.astro";
+import Topics from "../components/Topics.astro";
+const base = import.meta.env.BASE_URL;
+const description =
+  "À Saint-Jean-Pied-de-Port, Euskaltek accueille les habitants, les professionnels et les voyageurs qui traversent le Pays basque.";
 ---
-<Layout title="La boutique, son équipe et son histoire" description={description}>
-  <Intro label="Qui sommes-nous ?" title="La boutique Euskaltek" description={description} image="facade" alt="Façade historique rouge et blanche du magasin Euskaltek" action="Horaires et accès"/>
+
+<Layout
+  title="La boutique, son équipe et son histoire"
+  description={description}
+>
+  <Intro
+    label="Qui sommes-nous ?"
+    title="La boutique Euskaltek"
+    description={description}
+    image="facade"
+    alt="Façade historique rouge et blanche du magasin Euskaltek"
+    action="Horaires et accès"
+  />
   <section class="wrap block split">
-    <div><h2>De l’Amikuze à Garazi<span>.</span></h2>
-      <p>Originaire d’Amikuze, Michel Narbais a travaillé dans le tourisme et le développement local avant de reprendre Euskaltek en février 2018. Il voulait que les familles, les associations et les entreprises du territoire puissent trouver un conseil informatique près de chez elles.</p>
-      <a class="textlink" href={base+'blog/1802-reprise-euskaltek/'}>Lire le témoignage de Michel →</a>
+    <div>
+      <h2>
+        De l’Amikuze à Garazi<span>.</span>
+      </h2>
+      <p>
+        Originaire d’Amikuze, Michel Narbais a travaillé dans le tourisme et le
+        développement local avant de reprendre Euskaltek en février 2018. Il
+        voulait que les familles, les associations et les entreprises du
+        territoire puissent trouver un conseil informatique près de chez elles.
+      </p>
+      <a class="textlink" href={base + "blog/1802-reprise-euskaltek/"}>
+        Lire le témoignage de Michel →
+      </a>
     </div>
-    <div><img class="photo" loading="lazy" src={base+'media/1802-reprise-euskaltek-saint-jean-pied-de-port.webp'} alt="Rue de Saint-Jean-Pied-de-Port"/></div>
+    <div>
+      <img
+        class="photo"
+        loading="lazy"
+        src={base + "media/1802-reprise-euskaltek-saint-jean-pied-de-port.webp"}
+        alt="Rue de Saint-Jean-Pied-de-Port"
+      />
+    </div>
   </section>
-  <section class="band"><div class="wrap block">
-    <h2>Les visages de la boutique<span>.</span></h2>
-    <p class="lead">Dans sa présentation de 2021, l’équipe se partageait trois spécialités.</p>
-    <Topics items={[
-      ['Laetitia','Choix des forfaits, abonnements, transfert des données et premiers pas avec un nouveau téléphone.'],
-      ['Julen','Conseil et maintenance informatique. Son arrivée dans l’équipe a été annoncée début 2020.'],
-      ['Michel','Étude des projets des particuliers, entreprises, associations et collectivités.']
-    ]}/>
-    <a class="textlink" href={base+'contact/'}>Joindre la boutique aujourd’hui →</a>
-  </div></section>
+  <section class="band">
+    <div class="wrap block">
+      <h2>
+        Les visages de la boutique<span>.</span>
+      </h2>
+      <p class="lead">
+        Dans sa présentation de 2021, l’équipe se partageait trois spécialités.
+      </p>
+      <Topics
+        items={[
+          [
+            "Laetitia",
+            "Choix des forfaits, abonnements, transfert des données et premiers pas avec un nouveau téléphone.",
+          ],
+          [
+            "Julen",
+            "Conseil et maintenance informatique. Son arrivée dans l’équipe a été annoncée début 2020.",
+          ],
+          [
+            "Michel",
+            "Étude des projets des particuliers, entreprises, associations et collectivités.",
+          ],
+        ]}
+      />
+      <a class="textlink" href={base + "contact/"}>
+        Joindre la boutique aujourd’hui →
+      </a>
+    </div>
+  </section>
   <section class="wrap block split">
-    <div><img loading="lazy" class="photo" src={base+'media/1906-nouvel-agencement-pour-2019-magasin1.webp'} alt="Table centrale en palettes dans la boutique en 2019"/></div>
-    <div><h2>La vie locale<span>.</span></h2>
-      <p>La table centrale installée en 2019 a été réalisée avec des palettes de Beila Bidia, à Saint-Palais. La boutique soutient aussi la pratique de la pelote, la transmission de l’euskara et l’accueil des pèlerins.</p>
-      <a class="textlink" href={base+'blog/2003-compteur-pelote/'}>Découvrir le compteur de pelote →</a>
+    <div>
+      <img
+        loading="lazy"
+        class="photo"
+        src={base + "media/1906-nouvel-agencement-pour-2019-magasin1.webp"}
+        alt="Table centrale en palettes dans la boutique en 2019"
+      />
+    </div>
+    <div>
+      <h2>
+        La vie locale<span>.</span>
+      </h2>
+      <p>
+        La table centrale installée en 2019 a été réalisée avec des palettes de
+        Beila Bidia, à Saint-Palais. La boutique soutient aussi la pratique de
+        la pelote, la transmission de l’euskara et l’accueil des pèlerins.
+      </p>
+      <a class="textlink" href={base + "blog/2003-compteur-pelote/"}>
+        Découvrir le compteur de pelote →
+      </a>
     </div>
   </section>
+  <section class="wrap block split">
+    <div>
+      <h2>
+        VivaTech 2018<span>.</span>
+      </h2>
+      <p>
+        Retour sur la visite du salon par Euskaltek, des robots aux
+        démonstrations de drones. Les photos de la journée sont conservées dans
+        notre journal.
+      </p>
+      <a class="textlink" href={base + "blog/1805-vivatech-2018/"}>
+        Voir le reportage →
+      </a>
+    </div>
+    <div>
+      <img
+        class="photo"
+        loading="lazy"
+        src={base + "media/1805-vivatech-2018-photo-vivatech-2018-094433.webp"}
+        alt="Visiteurs à l’entrée du salon VivaTech en 2018"
+      />
+    </div>
+  </section>
+  <div class="wrap contacts">
+    <a
+      class="textlink"
+      href="https://www.paysbasqueaucoeur.com/euskaltek-informatique-et-telephonie-informatique-peripheriques-construction-vente-maintenance-saint-jean-pied-de-port"
+    >
+      Partenaire local · Pays Basque au Cœur ↗
+    </a>
+  </div>
+  <Reviews lang="fr" />
 </Layout>
