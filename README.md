@@ -16,3 +16,7 @@ Après un changement de domaine, relancer le workflow pour actualiser les chemin
 
 Pour vérifier une version locale, lancer `npm run build` puis `npm run preview`.
 Avec Google Chrome installé, exécuter `node check.mjs http://localhost:4321/` en adaptant le port à la prévisualisation.
+
+## Photographie
+
+[Photo du bureau par Nikolay (@beautyoftech)](https://unsplash.com/photos/9BuubT2lFKs), sous [licence Unsplash](https://unsplash.com/license). Les courbes et les pistes de circuit sont dessinées dans `src/components/Devices.astro`.

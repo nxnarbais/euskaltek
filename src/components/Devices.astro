@@ -1,0 +1,56 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<div class="devices" aria-hidden="true">
+  <svg class="contours" viewBox="0 0 1000 800" fill="none" stroke="currentColor">
+    {Array.from({ length: 44 }, (_, i) => (
+      <path d={`M${-310+i*20} 830 C${-290+i*18} 480 ${260+i*13} 730 ${203+i*16} 420 S${415+i*18} ${190-i*6} ${480+i*20} -80`}/>
+    ))}
+  </svg>
+  <svg class="frame" viewBox="0 0 640 440" fill="none">
+    <defs>
+      <clipPath id="board">
+        <path d="M0 126 Q0 116 8 108 L108 8 Q116 0 126 0 H612 Q640 0 640 28 V314 Q640 324 632 332 L532 432 Q524 440 514 440 H28 Q0 440 0 412Z"/>
+      </clipPath>
+    </defs>
+    <image href={base+'bureau.webp'} x="-49" y="-81" width="724" height="540" clip-path="url(#board)" preserveAspectRatio="xMidYMid slice"/>
+    <g stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-31 104V76L48 -3H91 M-31 48L4 13"/>
+      <path d="M553 457H585L659 383V339 M629 440L659 410"/>
+      <g fill="var(--paper)">
+        <circle cx="-31" cy="104" r="5"/><circle cx="4" cy="13" r="5"/>
+        <circle cx="659" cy="339" r="5"/><circle cx="629" cy="440" r="5"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .devices {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 49%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .frame { display: block; position: relative; width: 100%; overflow: visible; }
+  .contours {
+    position: absolute;
+    width: 172%;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    color: #166346;
+    opacity: .16;
+    mask-image: linear-gradient(90deg, transparent, black 34%), linear-gradient(transparent, black 15% 85%, transparent);
+    mask-composite: intersect;
+  }
+  @media(max-width:960px) {
+    .devices { width: 43%; }
+  }
+  @media(max-width:740px) {
+    .devices { position: relative; transform: none; width: 91%; margin: 40px auto 0; }
+    .contours { mask-image: linear-gradient(transparent 8%,black 42% 85%,transparent); }
+  }
+</style>

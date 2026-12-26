@@ -12,6 +12,9 @@ try {
       process.argv[2] || "https://nxnarbais.github.io/euskaltek/",
     );
     await page.waitForLoadState("networkidle");
+    assert(await page.evaluate(() => performance.getEntriesByType("resource").some(
+      resource => resource.name.endsWith("/bureau.webp") && resource.responseStatus === 200
+    )));
     assert(
       await page.evaluate(
         () =>

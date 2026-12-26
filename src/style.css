@@ -140,32 +140,13 @@ footer svg {
 .hero {
   position: relative;
   isolation: isolate;
-  background: #fff6e6;
+  background: linear-gradient(110deg, #fcfaf2 30%, #eef3e9);
   overflow: hidden;
-}
-.landscape,
-.hero:after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  height: 100%;
-  width: 100%;
-  z-index: -1;
-}
-.landscape {
-  object-fit: fill;
-}
-.hero:after {
-  content: "";
-  background: linear-gradient(
-    90deg,
-    #fffaefa6 0%,
-    #fffaef96 32%,
-    transparent 51%
-  );
+  border-bottom: 1px solid var(--line);
 }
 .hero .wrap {
-  padding: clamp(66px, 5.7vw, 100px) 0 clamp(98px, 8.2vw, 160px);
+  position: relative;
+  padding-block: clamp(70px, 6vw, 110px);
 }
 .label {
   text-transform: uppercase;
@@ -361,10 +342,6 @@ footer {
   .hero p {
     width: 39vw;
   }
-  .landscape {
-    width: 106%;
-    right: -9%;
-  }
   .btn {
     padding: 0 20px;
   }
@@ -398,18 +375,6 @@ footer {
   }
   .bar {
     height: 74px;
-  }
-  .landscape {
-    width: 127%;
-    right: -23%;
-  }
-  .hero:after {
-    background: linear-gradient(
-      90deg,
-      #fff6e6 0%,
-      #fff6e6ed 46%,
-      transparent 65%
-    );
   }
   .hero p {
     width: 46vw;
@@ -451,17 +416,7 @@ footer {
     height: 68px;
   }
   .hero .wrap {
-    padding: 44px 0 68vw;
-  }
-  .landscape {
-    width: 173%;
-    height: auto;
-    right: 0;
-  }
-  .hero:after {
-    background: linear-gradient(#fff6e6, transparent);
-    height: 14vw;
-    bottom: 53vw;
+    padding: 44px 0 36px;
   }
   .label {
     font-size: 11px;

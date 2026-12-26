@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/manrope';
 import '../style.css';
+import Devices from '../components/Devices.astro';
 import { Phone, MapPin, ArrowDown, ArrowUpRight, ArrowUp, Store, Menu, X, Mail, Clock, Laptop, Smartphone, Wrench, Wifi, BriefcaseBusiness, ArrowRight } from '@lucide/astro';
 
 const base = import.meta.env.BASE_URL;
@@ -20,6 +21,7 @@ const links = [['accueil','Accueil'],['services','Nos services'],['pros','Profes
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Euskaltek | Informatique et téléphonie à Saint-Jean-Pied-de-Port</title>
   <meta name="description" content="Vente, réparation et dépannage informatique, téléphonie mobile et fibre à Saint-Jean-Pied-de-Port. Retrouvez les services, horaires et coordonnées d’Euskaltek."/>
+  <link rel="preload" as="image" href={base+"bureau.webp"} fetchpriority="high"/>
   <link rel="icon" href={base+'lauburu.svg'}/>
   <link rel="canonical" href={new URL(base, Astro.site)}/>
 </head>
@@ -36,7 +38,6 @@ const links = [['accueil','Accueil'],['services','Nos services'],['pros','Profes
 </header>
 <main>
   <section class="hero">
-    <img class="landscape" src={base+'garazi.webp'} alt="" fetchpriority="high"/>
     <div class="wrap">
       <div class="label"><MapPin size={18}/> Saint-Jean-Pied-de-Port</div>
       <h1>Informatique<br/>& téléphonie<span>.</span></h1>
@@ -45,6 +46,7 @@ const links = [['accueil','Accueil'],['services','Nos services'],['pros','Profes
         <a class="btn red" href="#services">Nos services <ArrowDown/></a>
         <a class="btn outline" href="#boutique"><Store/> Nous trouver</a>
       </div>
+      <Devices/>
     </div>
   </section>
   <section id="services" class="wrap block">
