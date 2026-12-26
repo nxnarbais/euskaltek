@@ -12,18 +12,32 @@ try {
       process.argv[2] || "https://nxnarbais.github.io/euskaltek/",
     );
     await page.waitForLoadState("networkidle");
-    assert(await page.evaluate(() => performance.getEntriesByType("resource").some(
-      resource => resource.name.endsWith("/bureau.webp") && resource.responseStatus === 200
-    )));
+    assert(
+      await page.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .some(
+            (resource) =>
+              resource.name.endsWith("/bureau.webp") &&
+              resource.responseStatus === 200,
+          ),
+      ),
+    );
     assert(
       await page.evaluate(
         () =>
           document.documentElement.scrollWidth === innerWidth &&
-          [...document.images].every((i) => i.naturalWidth),
+          [...document.images].every(
+            (i) => i.loading === "lazy" || i.naturalWidth,
+          ),
       ),
     );
-    if (width <= 960) await page.click("#menu");
-    await page.click('nav a[href="#services"]');
+    if (width <= 1100) {
+      await page.click("#menu");
+      await page.waitForSelector("nav.open");
+      await page.click("#menu");
+    }
+    await page.click('.hero a[href="#services"]');
     for (const card of await page.locator("article").all()) {
       await card.locator("h3 button").click();
       await page.waitForSelector("dialog[open]", { timeout: 1500 });

@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {posts,longDate} from '../../archive';
+export function getStaticPaths(){
+  return posts.map(({slug},i)=>({params:{slug},props:{i}}));
+}
+const {i}=Astro.props;
+const {title,subtitle,date,cover,Content,author,slug}=posts[i];
+const base=import.meta.env.BASE_URL;
+---
+<Layout title={title} description={subtitle||title}>
+  <div class="wrap block prose">
+    <a class="label" href={base+'blog/#annee-'+date.slice(0,4)}>← Archives · {longDate(date)}</a>
+    <h1>{title}</h1>
+    <p>{subtitle}</p>
+    <p class="byline">{author} · <time datetime={date}>{longDate(date)}</time></p>
+    <img class="cover" src={base+'media/'+cover} alt=""/>
+    {slug==='2107-ete-2021' && <small>Photo de <a href="https://unsplash.com/@fraenkly">Frank Holleman</a> sur Unsplash</small>}
+    <aside>Article d’archive. Les offres et services ont pu changer depuis {date.slice(0,4)}. <a href={base+'contact/'}>Vérifier auprès de la boutique</a>.
+      {slug.includes('camino') && <p lang="en">Archived prices. <a href={base+'particulier/#camino'}>View current travel information</a>.</p>}
+    </aside>
+    <Content/>
+    <a class="textlink" href={base+'blog/'}>← Toutes les actualités</a>
+  </div>
+</Layout>

@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Intro from '../../components/Intro.astro';
+import Topics from '../../components/Topics.astro';
+const description="Entreprises, associations et collectivités du Pays basque, nous vous accompagnons dans le choix de vos équipements, la maintenance et la formation de vos équipes.";
+const items=[
+ ['Parc informatique','Quels postes garder ou remplacer ? Nous étudions vos usages, préparons le renouvellement du matériel et installons vos logiciels métier et vos imprimantes.'],
+ ['Réseau et maintenance','Configuration du réseau, connexion des postes et dépannage sur site. Nous vérifions avec vous les conséquences d’une panne sur votre activité pour définir les priorités.'],
+ ['Données et archivage','Organisation des dossiers partagés, stockage local ou dans le cloud, sauvegardes et accès. Nous pouvons aussi vous aider à structurer une base de données.'],
+ ['Vie associative','Suivre les adhésions, préparer un bulletin ou diffuser une lettre aux membres. Nous vous aidons à choisir les outils adaptés au travail des bénévoles.'],
+ ['Communication locale','Création et gestion de pages sociales, échanges avec vos clients, campagnes Google et Facebook ou affichage local.'],
+ ['Conseil en équipement','Pour un projet de téléphonie, de stockage en ligne ou d’objets connectés, nous étudions la compatibilité avec vos outils et les coûts à prévoir.']
+];
+---
+<Layout title="Services et formations pour les professionnels" description={description}>
+  <Intro label="Professionnels" title="L’informatique de votre équipe" description={description} image="boutique" alt="Ordinateur et espace de travail" action="Parler de mon projet"/>
+  <section class="wrap block"><h2>Conseil et maintenance<span>.</span></h2><Topics items={items}/></section>
+  <section class="band"><div class="wrap block">
+    <h2>Formations sur mesure<span>.</span></h2>
+    <p class="lead">Apportez un exemple de tâche qui vous prend du temps. Nous définissons ensemble le niveau de départ, les objectifs et le déroulement des séances.</p>
+    <Topics items={[
+      ['Bureautique','Construire un tableau de suivi dans Excel, mettre en page un rapport Word ou préparer une présentation PowerPoint.'],
+      ['Messagerie','Choisir un fournisseur professionnel, configurer ses boîtes, classer les courriels et utiliser les raccourcis.'],
+      ['Réseaux sociaux','Présenter son activité, préparer des publications et répondre aux questions de ses clients.']
+    ]}/>
+  </div></section>
+  <section class="wrap block split">
+    <div><img class="photo" loading="lazy" src={import.meta.env.BASE_URL+'media/site-3.webp'} alt="Aperçu du site Pilotabai consacré à la pelote basque"/></div>
+    <div><h2>Création de sites web<span>.</span></h2><p>Un site vitrine pour votre commerce, une boutique en ligne ou un espace privé pour votre association.</p>
+      <a class="btn red" href={import.meta.env.BASE_URL+'pro/website/'}>Voir les réalisations</a></div>
+  </section>
+</Layout>

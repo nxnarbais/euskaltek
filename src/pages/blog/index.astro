@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {posts,longDate} from '../../archive';
+const base=import.meta.env.BASE_URL;
+const years=[...new Set(posts.map(p=>p.date.slice(0,4)))];
+---
+<Layout title="Actualités et conseils • Archives" description="Les actualités, les conseils et les projets d’Euskaltek depuis la reprise de la boutique en 2018.">
+  <section class="band"><div class="wrap block intro">
+    <div class="label">Le journal d’Euskaltek</div>
+    <h1>Actualités et conseils<span>.</span></h1>
+    <p>Des premiers projets de pelote basque aux conseils pour les pèlerins, retrouvez les {posts.length} articles de nos archives. Les prix et les offres correspondent à leur date de publication.</p>
+    <div class="actions">{years.map(year=><a class="btn outline" href={'#annee-'+year}>{year}</a>)}</div>
+  </div></section>
+  <div class="wrap block">
+    {years.map(year=><section class="year" id={'annee-'+year}>
+      <h2>{year}<span>.</span></h2>
+      <div class="stories">
+        {posts.filter(p=>p.date.startsWith(year)).map(p=>
+          <a href={base+'blog/'+p.slug+'/'}>
+            <img loading="lazy" src={base+'media/'+p.cover} alt=""/>
+            <div><time datetime={p.date}>{longDate(p.date)}</time><h3>{p.title}</h3></div>
+          </a>)}
+      </div>
+    </section>)}
+  </div>
+</Layout>

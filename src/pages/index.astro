@@ -1,42 +1,19 @@
 ---
-import '@fontsource-variable/manrope';
-import '../style.css';
+import {posts,longDate} from '../archive';
+import Layout from '../layouts/Layout.astro';
+import Visit from '../components/Visit.astro';
+import Products from '../components/Products.astro';
 import Devices from '../components/Devices.astro';
-import { Phone, MapPin, ArrowDown, ArrowUpRight, ArrowUp, Store, Menu, X, Mail, Clock, Laptop, Smartphone, Wrench, Wifi, BriefcaseBusiness, ArrowRight } from '@lucide/astro';
-
+import { Phone, MapPin, ArrowDown, ArrowUpRight, Store, X, Laptop, Smartphone, Wrench, Wifi, BriefcaseBusiness, ArrowRight } from '@lucide/astro';
 const base = import.meta.env.BASE_URL;
-const directions = 'https://www.google.com/maps/dir/?api=1&destination=Euskaltek+18+bis+avenue+du+Jai+Alai+64220+Saint-Jean-Pied-de-Port';
 const services = [
   { icon: Laptop, title: 'Informatique', summary: 'Ordinateurs, imprimantes et accessoires pour la maison ou le bureau.', details: ['Choix d’un PC fixe ou portable selon vos logiciels et votre budget', 'Installation de vos logiciels et de votre imprimante', 'Transfert de vos fichiers depuis votre ancien ordinateur'] },
   { icon: Smartphone, title: 'Téléphonie', summary: 'Smartphones, forfaits mobiles et transfert de vos données.', details: ['Choix du téléphone et des accessoires', 'Comparaison des forfaits selon votre consommation et vos déplacements', 'Transfert des contacts et photos, prise en main du nouveau téléphone'] },
   { icon: Wrench, title: 'Réparation', summary: 'Diagnostic et dépannage de vos ordinateurs, tablettes et mobiles.', details: ['Diagnostic des pannes, lenteurs et problèmes de démarrage', 'Remplacement d’écran selon le modèle et la disponibilité des pièces', 'Récupération de données lorsque l’état du support le permet'] },
   { icon: Wifi, title: 'Internet & Wi-Fi', summary: 'Abonnements fibre, installation de box et couverture Wi-Fi.', details: ['Vérification de l’éligibilité de votre adresse à la fibre', 'Aide au choix de votre abonnement et installation de votre box', 'Recherche des zones mal couvertes et extension du réseau Wi-Fi'] }
 ];
-const links = [['accueil','Accueil'],['services','Nos services'],['pros','Professionnels'],['boutique','La boutique']];
 ---
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Euskaltek | Informatique et téléphonie à Saint-Jean-Pied-de-Port</title>
-  <meta name="description" content="Vente, réparation et dépannage informatique, téléphonie mobile et fibre à Saint-Jean-Pied-de-Port. Retrouvez les services, horaires et coordonnées d’Euskaltek."/>
-  <link rel="preload" as="image" href={base+"bureau.webp"} fetchpriority="high"/>
-  <link rel="icon" href={base+'lauburu.svg'}/>
-  <link rel="canonical" href={new URL(base, Astro.site)}/>
-</head>
-<body id="accueil">
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#accueil"><img width="42" height="42" src={base+'lauburu.svg'} alt=""/>Euskaltek</a>
-    <nav id="navigation" aria-label="Navigation principale">
-      {links.map(([id,label])=><a href={'#'+id}>{label}</a>)}
-    </nav>
-    <a class="btn phone" href="tel:+33559376719"><Phone size={18}/>05 59 37 67 19</a>
-    <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><Menu/><X/></button>
-  </div>
-</header>
-<main>
+<Layout title="Informatique et téléphonie à Saint-Jean-Pied-de-Port" description="Vente, réparation, formation et dépannage informatique à Saint-Jean-Pied-de-Port. Retrouvez les services, horaires et coordonnées d’Euskaltek.">
   <section class="hero">
     <div class="wrap">
       <div class="label"><MapPin size={18}/> Saint-Jean-Pied-de-Port</div>
@@ -63,46 +40,49 @@ const links = [['accueil','Accueil'],['services','Nos services'],['pros','Profes
             <h2 id={'title'+i}>{title}</h2>
             <ul>{details.map(detail=><li>{detail}</li>)}</ul>
             <a class="btn red" href="tel:+33559376719"><Phone/>05 59 37 67 19</a>
+          <a class="textlink" href={base+"particulier/"}>Tous les services <ArrowRight/></a>
           </dialog>
         </article>
       ))}
     </div>
+    <a class="textlink" href={base+'particulier/'}>Découvrir les services aux particuliers <ArrowRight/></a>
   </section>
   <section id="pros">
     <div class="wrap block split">
       <div><div class="label"><BriefcaseBusiness/>Professionnels</div><h2>Votre informatique<br/>au quotidien<span>.</span></h2></div>
       <div><p>Vous ouvrez un commerce, équipez un bureau ou rencontrez une panne ? Nous installons vos postes de travail, configurons votre réseau et assurons la maintenance sur site.</p>
-      <a class="btn" href="mailto:contact@euskaltek.com?subject=Projet%20professionnel">Parler de mon projet <ArrowRight/></a></div>
+      <a class="btn" href={base+"pro/"}>Services aux professionnels <ArrowRight/></a></div>
     </div>
   </section>
-  <section id="boutique" class="wrap block split">
-    <div>
-      <h2>La boutique<span>.</span></h2>
-      <p>18 bis avenue du Jaï Alaï<br/>Centre commercial Carrefour<br/>64220 Saint-Jean-Pied-de-Port</p>
-      <a class="btn red" href={directions}>Itinéraire <ArrowUpRight/></a>
-    </div>
-    <div><h3><Clock/> Horaires d’ouverture</h3>
-      <dl>
-        <div><dt>Lundi au vendredi</dt><dd>9h – 12h / 14h – 19h</dd></div>
-        <div><dt>Samedi</dt><dd>9h – 12h / 14h – 18h</dd></div>
-        <div><dt>Dimanche</dt><dd>Fermé</dd></div>
-      </dl>
-      <div class="actions"><a href="tel:+33559376719"><Phone/>05 59 37 67 19</a><a href="mailto:contact@euskaltek.com"><Mail/>contact@euskaltek.com</a></div>
+
+  <section class="wrap block">
+    <h2>En boutique<span>.</span></h2>
+    <Products featured/>
+    <a class="textlink" href={base+'particulier/#produits'}>Voir toutes les catégories <ArrowRight/></a>
+  </section>
+  <section class="band">
+    <div class="wrap block split">
+      <div><img class="photo" loading="lazy" src={base+'media/1804-el-camino-simcard-data-phone-camino-santiago-de-compostela.webp'} alt="Balisage du chemin de Saint-Jacques-de-Compostelle"/></div>
+      <div><div class="label">Saint-Jacques-de-Compostelle</div>
+      <h2>Sur le chemin<span>.</span></h2>
+      <p>Une carte SIM, un câble ou une batterie externe avant de passer les Pyrénées ? Passez nous voir au départ de Saint-Jean-Pied-de-Port.</p>
+      <a class="textlink" lang="en" href={base+'particulier/#camino'}>Camino travel essentials <ArrowRight/></a></div>
     </div>
   </section>
-</main>
-<footer class="wrap">© {new Date().getFullYear()} Euskaltek<a href="#accueil">Haut de page <ArrowUp/></a></footer>
+  <section class="wrap block highlights">
+    <h2>Carnet de la boutique<span>.</span></h2>
+    <div class="stories">
+      {posts.filter(post=>['2003-compteur-pelote','1906-nouvel-agencement-pour-2019','1806-camino-de-compostela'].includes(post.slug)).map(post=>
+        <a href={base+'blog/'+post.slug+'/'}>
+          <img loading="lazy" src={base+'media/'+post.cover} alt=""/>
+          <div><time datetime={post.date}>{longDate(post.date)}</time><h3>{post.title}</h3></div>
+        </a>)}
+    </div>
+    <a class="textlink" href={base+'blog/'}>Parcourir les archives <ArrowRight/></a>
+  </section>
+  <Visit/>
 <script>
-  const menu = document.querySelector('#menu')!;
-  const nav = document.querySelector('nav')!;
-  function toggle(open:boolean) {
-    menu.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('open',open);
-  }
-  menu.addEventListener('click',()=>toggle(!nav.classList.contains('open')));
-  nav.addEventListener('click',()=>toggle(false));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
-  document.querySelectorAll('article').forEach(card=>{
+  document.querySelectorAll('#services article').forEach(card=>{
     const dialog = card.querySelector('dialog')!;
     card.querySelector('button')!.addEventListener('click',()=>dialog.showModal());
     dialog.addEventListener('click', e=>{
@@ -111,5 +91,4 @@ const links = [['accueil','Accueil'],['services','Nos services'],['pros','Profes
     });
   });
 </script>
-</body>
-</html>
+</Layout>

@@ -1,0 +1,56 @@
+---
+import '@fontsource-variable/manrope';
+import '../style.css';
+import { Phone, Menu, X, ArrowUp } from '@lucide/astro';
+const {title,description}=Astro.props;
+const base=import.meta.env.BASE_URL;
+const links=[['','Accueil'],['particulier/','Particuliers'],['pro/','Professionnels'],['blog/','Actualités'],['a-propos/','La boutique'],['contact/','Contact']];
+const path=Astro.url.pathname.slice(base.length);
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title} | Euskaltek</title>
+  <meta name="description" content={description}/>
+  {path==='' && <link rel="preload" as="image" href={base+"bureau.webp"} fetchpriority="high"/>}
+  <link rel="icon" href={base+'lauburu.svg'}/>
+  <link rel="sitemap" href={base+'sitemap.xml'} type="application/xml"/>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>
+</head>
+<body id="accueil">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href={base}><img width="42" height="42" src={base+'lauburu.svg'} alt=""/>Euskaltek</a>
+    <nav id="navigation" aria-label="Navigation principale">
+      {links.map(([id,label])=><a href={base+id} aria-current={(id ? path.startsWith(id) : !path) ? "page" : undefined}>{label}</a>)}
+    </nav>
+    <a class="btn phone" href="tel:+33559376719"><Phone size={18}/>05 59 37 67 19</a>
+    <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><Menu/><X/></button>
+  </div>
+</header>
+<main>
+
+<slot/>
+</main>
+<footer class="wrap">
+  <strong>© {new Date().getFullYear()} Euskaltek</strong>
+  <a href={base+'pro/website/'}>Création de sites web</a>
+  <a href={base+'privacy/'}>Confidentialité</a>
+  <a href={base+'contact/'}>Contact et horaires</a>
+  <a href="#accueil">Haut de page <ArrowUp/></a>
+</footer>
+<script>
+  const menu = document.querySelector('#menu')!;
+  const nav = document.querySelector('nav')!;
+  function toggle(open:boolean) {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open',open);
+  }
+  menu.addEventListener('click',()=>toggle(!nav.classList.contains('open')));
+  nav.addEventListener('click',()=>toggle(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+</script>
+</body>
+</html>

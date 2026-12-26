@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Intro from '../components/Intro.astro';
+import Products from '../components/Products.astro';
+import Topics from '../components/Topics.astro';
+const description="Un écran cassé, un nouvel ordinateur à installer ou un cadeau à choisir ? En boutique ou à domicile, nous vous aidons à choisir, réparer et utiliser vos appareils.";
+const items=[
+  ['Téléphonie mobile','Comparez les forfaits, renouvelez votre abonnement ou choisissez une carte prépayée. Nous transférons vos contacts et vos photos sur le nouveau téléphone.'],
+  ['Réparation et dépannage','Écran fissuré, ordinateur lent ou tablette en panne ? Apportez l’appareil avec son chargeur. Nous examinerons la panne et la disponibilité des pièces.'],
+  ['Sauvegarde et récupération','Nous vous aidons à sauvegarder vos photos, à copier vos documents sur un disque externe ou à récupérer les fichiers encore accessibles sur un support endommagé.'],
+  ['Internet à domicile','À partir de votre adresse, nous vérifions les offres fibre disponibles. Nous pouvons installer la box, connecter vos appareils et améliorer la couverture Wi-Fi.'],
+  ['Installation et formation','Apprenez à utiliser votre messagerie, classer vos photos ou imprimer depuis votre téléphone. Nous pouvons aussi installer vos logiciels et configurer vos périphériques.'],
+  ['Impression et numérisation','Apportez vos documents sur clé USB ou envoyez-les par e-mail. Pour une impression en nombre, précisez le format, la quantité et le délai souhaité.']
+];
+---
+<Layout title="Informatique et téléphonie pour les particuliers" description={description}>
+  <Intro label="Particuliers" title="Vos appareils au quotidien" description={description} image="1906-nouvel-agencement-pour-2019-magasin2" alt="Ordinateurs et accessoires en présentation chez Euskaltek" action="Contacter la boutique"/>
+  <section class="wrap block"><h2>Nos services<span>.</span></h2><Topics items={items}/></section>
+  <section class="band" id="produits"><div class="wrap block">
+    <h2>Les produits en boutique<span>.</span></h2>
+    <p class="lead">Une idée cadeau ou un modèle précis en tête ? Appelez-nous pour connaître les disponibilités. Pour un accessoire, pensez à noter la référence de votre appareil.</p>
+    <Products/>
+    <p class="lead">Parmi les marques présentées au fil des années chez Euskaltek figurent Samsung, Apple, Nokia, Wiko, Crosscall, Asus, Acer, Packard Bell, HP, Epson, Canon, Brother, Philips et Logitech.</p>
+  </div></section>
+  <section id="camino" class="wrap block split">
+    <div><div class="label">Chemin de Compostelle</div><h2>Avant de partir<span>.</span></h2>
+      <p>Vérifiez que votre forfait fonctionne en Espagne. Nous pouvons vous aider à choisir une carte SIM, un chargeur, une protection ou une batterie externe adaptée à votre téléphone.</p></div>
+    <div lang="en"><h3>Camino travel essentials</h3>
+      <p>Heading to Spain? Bring your phone to the shop and ask about prepaid SIM cards, data roaming, charging cables and power banks. Check availability and current prices before you set off.</p>
+      <a class="btn red" href={import.meta.env.BASE_URL+'contact/'}>Find the shop</a></div>
+  </section>
+</Layout>

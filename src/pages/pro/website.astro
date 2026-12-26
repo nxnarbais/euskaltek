@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Intro from '../../components/Intro.astro';
+import Topics from '../../components/Topics.astro';
+const description="De la première maquette à la maintenance, nous vous aidons à choisir une solution, organiser vos contenus et mettre votre site en ligne.";
+const base=import.meta.env.BASE_URL;
+---
+<Layout title="Création et maintenance de sites web au Pays basque" description={description}>
+  <Intro title="Création de sites web" label="Professionnels" description={description} image="site-3" alt="Page d’accueil de Pilotabai" action="Discuter de mon site"/>
+  <section class="wrap block">
+    <h2>Quel site pour votre projet<span> ?</span></h2>
+    <Topics items={[
+      ['Site vitrine','Présentez votre activité, vos services et vos horaires. Un outil de gestion de contenu vous permet de mettre à jour vos pages.'],
+      ['Boutique en ligne','Organisez votre catalogue, les commandes et le suivi des stocks pour vendre au-delà du magasin.'],
+      ['Intranet','Rassemblez les documents internes, les fiches produits et les supports de formation dans un espace réservé à votre équipe.'],
+      ['Réseaux sociaux','Complétez votre site par une page qui relaie vos actualités et permet aux clients de vous écrire directement.']
+    ]}/>
+  </section>
+  <section class="band"><div class="wrap block">
+    <h2>Réalisations<span>.</span></h2>
+    <p class="lead">Quatre captures issues de nos archives. Ouvrez une image pour examiner la page en détail.</p>
+    <div class="portfolio">{['Catalogue de services informatiques','Répertoire de compétitions de pelote','Pilotabai, résultats de pelote basque','Site de présentation de services numériques'].map((name,i)=>
+      <a href={base+'media/site-'+(i+1)+'.webp'}><img loading="lazy" src={base+'media/site-'+(i+1)+'.webp'} alt={name}/></a>)}</div>
+    <a class="textlink" href={base+'blog/1804-projets-avril-2018/'}>Lire le récit des premiers projets →</a>
+  </div></section>
+</Layout>
