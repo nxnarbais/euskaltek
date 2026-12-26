@@ -1,0 +1,27 @@
+README.md
+  s_91800a3d242691::t_961469f7de9071 19-22
+check.mjs
+  s_91800a3d242691::t_ba63cddce52a86 15-17
+src/components/Devices.astro
+  s_91800a3d242691::t_d510e3512034fd 1-56
+src/pages/index.astro
+  s_91800a3d242691::t_fed185d61c59b8 4,24,49
+src/style.css
+  s_91800a3d242691::t_5ddd2ed4d7857d 143,145,148-149,419
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "87b862d6551e365fe18fe13a0bee0aad07397ef4",
+  "prompts": {},
+  "sessions": {
+    "s_91800a3d242691": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2acf3-2499-7040-9679-6923cc2ec563",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Narbais <18212090+nxnarbais@users.noreply.github.com>"
+    }
+  }
+}
