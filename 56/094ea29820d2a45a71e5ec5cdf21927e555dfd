@@ -1,0 +1,23 @@
+check.mjs
+  s_91800a3d242691::t_d6f466602386f7 56-75
+src/layouts/Layout.astro
+  s_91800a3d242691::t_6ab41b90e7ccf3 5,139,143,148,196-201
+src/site.css
+  s_91800a3d242691::t_621f1b19994c46 28-30,43-45,51-54,64-66,69-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "56094ea29820d2a45a71e5ec5cdf21927e555dfd",
+  "prompts": {},
+  "sessions": {
+    "s_91800a3d242691": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2acf3-2499-7040-9679-6923cc2ec563",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Narbais <18212090+nxnarbais@users.noreply.github.com>"
+    }
+  }
+}
